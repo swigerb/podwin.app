@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="assets/theme.js"></script>
   <title>PodWin | WSLc containers. Native Windows.</title>
-  <meta name="description" content="PodWin 1.0 is a native Windows 11 app for WSLc container management. Get it from the Microsoft Store and read the docs.">
+  <meta name="description" content="PodWin is a free, open-source Windows 11 app for managing WSLc containers on x64 and Arm64. Explore its features, requirements, and installation options.">
   <meta name="theme-color" content="#101c30">
   <link rel="canonical" href="https://podwin.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PodWin">
   <meta property="og:title" content="PodWin | WSLc containers. Native Windows.">
-  <meta property="og:description" content="PodWin 1.0 is available from the Microsoft Store for Windows 11. Explore WSLc containers and opt-in Agent Sandboxes.">
+  <meta property="og:description" content="Run local images, manage WSLc containers, and use opt-in Agent Sandboxes with PodWin for Windows 11 on x64 and Arm64.">
   <meta property="og:url" content="https://podwin.app/">
   <meta property="og:image" content="https://podwin.app/assets/podwin-banner.png">
   <meta property="og:image:alt" content="The blue and teal PodWin capsule logo and wordmark.">
@@ -36,7 +36,7 @@
         <a href="docs/">Docs</a>
         <a href="#roadmap">Roadmap</a>
         <a href="privacy/">Privacy</a>
-        <a class="nav-github" href="https://github.com/swigerb/podwin.app" title="Website source">GitHub <span aria-hidden="true">&#8599;</span></a>
+        <a class="nav-github" href="https://github.com/swigerb/PodWin" title="PodWin source on GitHub">GitHub <span aria-hidden="true">&#8599;</span></a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch to light theme" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
@@ -48,12 +48,12 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> BUILT FOR WINDOWS. POWERED BY WSLc.</p>
         <h1 id="hero-title">Your containers.<br>Right at home<br><span class="gradient-text">on Windows.</span></h1>
-        <p class="hero-description">Meet PodWin 1.0. A native Windows 11 x64 app for WSLc container management, available from the Microsoft Store.</p>
+        <p class="hero-description">Run local images and manage WSLc containers with PodWin, a native Windows 11 app.</p>
         <div class="button-row">
           <a class="store-badge" href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"></a>
           <a class="button button-secondary" href="docs/">Read the docs</a>
         </div>
-        <p class="hero-note"><span class="small-tag">PODWIN 1.0</span> Windows 11 22H2 or later, x64, with Microsoft WSLc 3.0.3 or 3.0.4.</p>
+        <p class="hero-note"><span class="small-tag">REQUIRES</span> Windows 11 24H2 or later on x64 or Arm64, with Microsoft WSLc.</p>
       </div>
       <div class="hero-art">
         <div class="orbit orbit-one" aria-hidden="true"></div>
@@ -66,52 +66,26 @@
 
     <div class="platform-strip">
       <div class="container platform-inner">
-        <span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3l8-1v7H1zm10-1l8-1v8h-8zM1 11h8v7l-8-1zm10 0h8v8l-8-1z"/></svg> Windows 11 22H2+</span>
+        <span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3l8-1v7H1zm10-1l8-1v8h-8zM1 11h8v7l-8-1zm10 0h8v8l-8-1z"/></svg> Windows 11 24H2+</span>
         <span>WinUI 3 <span class="strip-plus">+</span> Fluent design</span>
-        <span>Microsoft WSLc 3.0.3 / 3.0.4</span>
-        <span>Designed to be free to use</span>
+        <span>Microsoft WSLc <span class="strip-plus">+</span> x64 / Arm64</span>
+        <span>Free and open source</span>
       </div>
     </div>
 
     <section class="section container" id="preview" aria-labelledby="preview-title">
       <div class="section-heading">
         <div><p class="eyebrow">A FAMILIAR PLACE TO START</p><h2 id="preview-title">A Windows app.<br>Not another browser tab.</h2></div>
-        <p>A focused native shell for understanding your environment. Start with discovery, connect on your terms, and see what's actually there.</p>
+        <p>When you open PodWin, it checks WSLc and session storage, then walks you through creating your first session.</p>
       </div>
-      <div class="preview-frame">
-        <div class="preview-titlebar"><img src="assets/favicon-32.png" alt="" width="24" height="24"><span>PodWin</span><span class="preview-badge">PODWIN 1.0</span><span class="window-chrome" aria-hidden="true">&#8212; &nbsp; &#9633; &nbsp; &#215;</span></div>
-        <div class="preview-body">
-          <div class="preview-sidebar">
-            <span class="sidebar-label">YOUR ENVIRONMENT</span>
-            <div class="demo-tabs" role="tablist" aria-label="Illustrated inventory" hidden>
-              <button id="containers-tab" role="tab" aria-selected="true" aria-controls="containers-panel" tabindex="0" type="button"><span aria-hidden="true">&#9638;</span> Containers</button>
-              <button id="images-tab" role="tab" aria-selected="false" aria-controls="images-panel" tabindex="-1" type="button"><span aria-hidden="true">&#9639;</span> Images</button>
-            </div>
-            <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span> Microsoft WSLc</div>
-          </div>
-          <div class="preview-content">
-            <div class="inventory-heading"><div><p class="eyebrow">AN HONEST VIEW OF YOUR ENVIRONMENT</p><h3>Clarity comes first.</h3></div><span class="session-label">Session: example-dev</span></div>
-            <p class="sample-notice">Interactive illustration with sample data. This is not a screenshot or a live runtime connection.</p>
-            <div id="containers-panel" class="inventory-panel" role="tabpanel" aria-labelledby="containers-tab" tabindex="0">
-              <div class="inventory-row inventory-labels"><span>CONTAINER / IMAGE</span><span>STATE</span></div>
-              <div class="inventory-row"><div><strong>web-preview</strong><code>nginx:alpine</code></div><span class="state state-running"><span aria-hidden="true">&#9679;</span> Running</span></div>
-              <div class="inventory-row"><div><strong>development-api</strong><code>example-api:dev</code></div><span class="state state-running"><span aria-hidden="true">&#9679;</span> Running</span></div>
-              <div class="inventory-row"><div><strong>test-database</strong><code>postgres:alpine</code></div><span class="state state-stopped"><span aria-hidden="true">&#9679;</span> Stopped</span></div>
-            </div>
-            <div id="images-panel" class="inventory-panel" role="tabpanel" aria-labelledby="images-tab" tabindex="0" hidden>
-              <div class="inventory-row inventory-labels"><span>IMAGE</span><span>TAG</span></div>
-              <div class="inventory-row"><div><strong>nginx</strong><code>Sample local image</code></div><span class="state">alpine</span></div>
-              <div class="inventory-row"><div><strong>example-api</strong><code>Sample local image</code></div><span class="state">dev</span></div>
-              <div class="inventory-row"><div><strong>postgres</strong><code>Sample local image</code></div><span class="state">alpine</span></div>
-            </div>
-            <div class="inventory-footer"><span class="status-dot" aria-hidden="true"></span> Discover first. Connect with consent. Read explicitly.</div>
-          </div>
-        </div>
-      </div>
+      <figure class="preview-frame app-screenshot">
+        <img src="assets/podwin-setup.png" alt="Set up PodWin: WSL and WSLc are ready, session storage is ready, and Create session is the next step." width="1368" height="402" loading="lazy">
+        <figcaption><span class="status-dot" aria-hidden="true"></span> PodWin's first-run checklist. <a href="assets/podwin-setup.png">View full size</a></figcaption>
+      </figure>
       <div class="feature-grid">
-        <article class="feature-card"><span class="feature-number">01 / NATIVE</span><h3>Feels like it belongs.</h3><p>WinUI 3 controls, Mica, and light, dark, or Windows-managed appearance. A real Windows desktop app, not an embedded web UI.</p></article>
-        <article class="feature-card"><span class="feature-number">02 / EXPLICIT</span><h3>Your session. Your call.</h3><p>Discover existing WSLc sessions before connecting. Connections require confirmation because even an inventory read can activate a session VM.</p></article>
-        <article class="feature-card"><span class="feature-number">03 / FOCUSED</span><h3>See what's there.</h3><p>Browse containers and images, filter the list, and choose when to follow a container's logs. Errors stay visible, never disguised as empty results.</p></article>
+        <article class="feature-card"><span class="feature-number">01 / NATIVE</span><h3>Feels like it belongs.</h3><p>WinUI 3 controls, Mica, and light, dark, or Windows-managed appearance. Runs natively on x64 and Arm64 PCs. A real Windows desktop app, not an embedded web UI.</p></article>
+        <article class="feature-card"><span class="feature-number">02 / EXPLICIT</span><h3>Your session. Your call.</h3><p>Discover existing WSLc sessions before connecting. PodWin asks you to confirm the connection because reading inventory can start an idle session's VM.</p></article>
+        <article class="feature-card"><span class="feature-number">03 / FOCUSED</span><h3>See what's there. Then act.</h3><p>Browse containers, images, volumes, and networks. Run a local image, start or stop containers, and follow logs. Errors stay visible, never disguised as empty results.</p></article>
       </div>
     </section>
 
@@ -119,7 +93,7 @@
       <div class="container principles-inner">
         <div><p class="eyebrow">SMALL FOOTPRINT. CLEAR BOUNDARIES.</p><h2>Local-first.<br>Deliberate by design.</h2></div>
         <div class="principles-list">
-          <div><span aria-hidden="true">+</span><p><strong>No surprise changes.</strong> Discovery never creates a session. You decide when PodWin creates its own session or pulls an image into it.</p></div>
+          <div><span aria-hidden="true">+</span><p><strong>No surprise changes.</strong> Discovery never creates a session. You decide when PodWin creates its own session, pulls or runs an image, or deletes anything.</p></div>
           <div><span aria-hidden="true">+</span><p><strong>No app telemetry.</strong> Container logs stay in memory unless you choose to copy or save them. PodWin keeps its own redacted diagnostics on your device.</p></div>
           <div><span aria-hidden="true">+</span><p><strong>Focused by design.</strong> PodWin is purpose-built for Microsoft WSLc sessions and local coding-agent sandboxes.</p></div>
         </div>
@@ -128,36 +102,36 @@
 
     <section class="section container" id="roadmap" aria-labelledby="roadmap-title">
       <div class="section-heading">
-        <div><p class="eyebrow">THE ROAD AHEAD</p><h2 id="roadmap-title">A solid foundation.<br>Then the everyday essentials.</h2></div>
-        <p>Early software deserves clear expectations. Here's what the foundation supports, and what is still being built. No release dates promised.</p>
+        <div><p class="eyebrow">THE ROAD AHEAD</p><h2 id="roadmap-title">A solid foundation.<br>Now the everyday essentials.</h2></div>
+        <p>Here's what you can use today and what's planned. <a href="docs/#whats-new">See what's new in PodWin</a>.</p>
       </div>
       <div class="roadmap-grid">
         <article class="roadmap-card roadmap-current">
-          <span class="stage-label"><span class="status-dot" aria-hidden="true"></span> PODWIN 1.0 / AVAILABLE</span>
-          <h3>Look around.</h3>
-          <ul><li>Discover and connect to WSLc sessions</li><li>Browse containers, images, networks, and volumes</li><li>Manage the PodWin-owned session</li><li>Pull images into that session</li><li>Opt in to local Agent Sandboxes</li></ul>
+          <span class="stage-label"><span class="status-dot" aria-hidden="true"></span> AVAILABLE NOW</span>
+          <h3>Look around. Then get to work.</h3>
+          <ul><li>Connect to an existing session or create one for PodWin</li><li>Run local images, then start, stop, restart, or delete containers</li><li>Pull and remove images, or clean up unused ones</li><li>Delete unused volumes and non-reserved networks</li><li>Follow logs, check resource usage, and watch events</li><li>Opt in to local Agent Sandboxes</li></ul>
         </article>
         <article class="roadmap-card">
-          <span class="stage-label">PLANNED / SECURITY</span>
+          <span class="stage-label">PLANNED / AGENT SANDBOXES</span>
           <h3>Extend the boundaries.</h3>
-          <ul><li>Network allowlisting beyond deny-all</li><li>Owned Agent Sandbox VHDX reclamation</li><li>Broader runtime and build support</li></ul>
+          <ul><li>Allow connections to selected network destinations</li><li>Measure token usage</li><li>Reclaim space in sandbox virtual disks</li></ul>
         </article>
         <article class="roadmap-card">
           <span class="stage-label">PLANNED / RELEASE READINESS</span>
           <h3>Ship thoughtfully.</h3>
-          <ul><li>Broader runtime qualification</li><li>Completed accessibility qualification</li><li>Additional WSLc workflow coverage</li></ul>
+          <ul><li>Review German, Spanish, French, and Japanese translations with native speakers</li><li>Complete accessibility testing, including Run with Narrator</li><li>Verify Run, Start, and Restart on Arm64 hardware</li></ul>
         </article>
       </div>
-      <p class="section-note">Available features depend on the documented WSLc version. <a href="docs/#boundaries">Read the scope and limitations <span aria-hidden="true">&#8594;</span></a></p>
+      <p class="section-note">Some features depend on your Windows build and installed WSLc runtime. <a href="docs/#boundaries">Read the scope and limitations <span aria-hidden="true">&#8594;</span></a></p>
     </section>
 
     <section class="section container faq-section" aria-labelledby="faq-title">
-      <div><p class="eyebrow">A FEW THINGS WORTH KNOWING</p><h2 id="faq-title">Before you dive in.</h2></div>
+      <div><p class="eyebrow">A FEW THINGS WORTH KNOWING</p><h2 id="faq-title">What do I need to run it?</h2></div>
       <div class="faq-list">
-        <details><summary>Can I get PodWin today?</summary><p>Yes. PodWin 1.0 is available from the <a href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH">Microsoft Store</a> for Windows 11.</p></details>
-        <details><summary>Which runtime does PodWin use?</summary><p>PodWin manages Microsoft WSLc containers. It works with an existing supported WSLc session and can manage a PodWin-owned session.</p></details>
-        <details><summary>What do I need to run it?</summary><p>You need Windows 11 22H2 or later on x64, with Microsoft WSLc 3.0.3 or 3.0.4 installed separately. PodWin never installs or changes WSL. See the <a href="docs/#requirements">requirements</a>.</p></details>
-        <details><summary>Is PodWin free and open source?</summary><p>PodWin is free to use and the app is licensed under Apache License 2.0. The project repository is currently private, so public source downloads are not available.</p></details>
+        <details><summary>Which Windows PCs are supported?</summary><p>The Microsoft Store edition requires Windows 11 24H2 (build 26100) or later on x64 or Arm64. Install or update Windows Subsystem for Linux (WSL) to get Microsoft's WSLc client. See the <a href="docs/#requirements">requirements</a>.</p></details>
+        <details><summary>Do I need a specific WSLc release?</summary><p>Use the current Microsoft WSLc runtime. PodWin accepts newer releases automatically. A <strong>Newer than tested</strong> notice doesn't block you. If a required component is missing or too old, PodWin tells you what to check.</p></details>
+        <details><summary>Where do I get PodWin?</summary><p>Get PodWin from the <a href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH">Microsoft Store</a>. New releases appear there after Microsoft certification. You can also <a href="#download">install the Store package with WinGet</a>.</p></details>
+        <details><summary>Is PodWin free and open source?</summary><p>Yes. PodWin is free to use and open source under the Apache License 2.0. The <a href="https://github.com/swigerb/PodWin">source code, releases, and issue tracker</a> are public on GitHub.</p></details>
       </div>
     </section>
 
@@ -165,7 +139,7 @@
       <img src="assets/podwin-icon-512.png" alt="" width="88" height="88" loading="lazy">
       <p class="eyebrow">DOWNLOAD PODWIN</p>
       <h2 id="closing-title">Install from the Microsoft Store.</h2>
-      <p>Available from the Microsoft Store for Windows 11 22H2 or later, x64, with Microsoft WSLc 3.0.3 or 3.0.4.</p>
+      <p>Available from the Microsoft Store for Windows 11 24H2 or later. The Store offers each new release after Microsoft certification.</p>
       <div class="download-actions">
         <a class="store-badge" href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"></a>
         <a class="button button-secondary" href="ms-windows-store://pdp/?productid=9P48Q1CXZ8KH">Open Microsoft Store on Windows</a>
@@ -175,7 +149,7 @@
         <pre><code id="winget-command">winget install --id 9P48Q1CXZ8KH --source msstore</code></pre>
       </div>
       <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
-      <p class="fine-print">Store package identity: <code>MightyB.PodWin</code>. <a href="docs/#requirements">Check the requirements</a> before installation or <a href="docs/#contact">Contact PodWin</a> for help.</p>
+      <p class="fine-print">Store package identity: <code>MightyB.PodWin</code>. <a href="docs/#requirements">Check the requirements</a> before installation. For help, see <a href="privacy/#support">Support</a> or <a href="docs/#contact">Contact PodWin</a>.</p>
     </section>
   </main>
   <footer class="site-footer">

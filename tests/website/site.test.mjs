@@ -99,7 +99,6 @@ for (const page of pages) {
   });
 
   test(`${name}: no third-party embeds, tracking, or premature distribution claims`, () => {
-    assert.doesNotMatch(page.source, /github\.com\/swigerb\/PodWin(?:[/"#?]|$)/i);
     const remoteImages = [...page.source.matchAll(/<img\b[^>]*src="([^"]+)"[^>]*>/gi)].filter((match) => match[1].startsWith("https:"));
     for (const image of remoteImages) {
       assert.equal(image[1], storeBadgeUrl, `${name}: unexpected remote image`);
@@ -109,6 +108,14 @@ for (const page of pages) {
     assert.doesNotMatch(page.source, /<iframe\b|<a\b[^>]*\sdownload(?:=|\s|>)/i);
     assert.doesNotMatch(page.source, /MIT[- ]licensed|<a\b[^>]*>[^<]*(?:Download (?:now|PodWin)|Get it from Microsoft)|fully compatible/i);
     assert.doesNotMatch(page.source, /on(?:click|load|error)=/i);
+  });
+
+  test(`${name}: static content does not pin PodWin or WSLc releases`, () => {
+    // Exclude four-part IP addresses and Windows build numbers.
+    assert.doesNotMatch(page.source, /(?<!\.)\bv?\d+\.\d+\.\d+\b(?!\.\d)/i);
+    const pinnedRuntime = /\bWSLc\s+(?:(?:client|runtime|version)\s+)*v?\d+\.\d+/i;
+    assert.doesNotMatch(page.source, pinnedRuntime);
+    assert.doesNotMatch(page.source.replace(/<[^>]+>/g, " "), pinnedRuntime);
   });
 }
 
@@ -122,25 +129,109 @@ test("manifest icons and sitemap use the intended domain and real assets", async
   assert.match(await readFile(path.join(root, "robots.txt"), "utf8"), /Sitemap: https:\/\/podwin\.app\/sitemap\.xml/);
 });
 
-test("the 1.0 page discloses availability and private-source/release facts", async () => {
+test("the first-run preview links to the full-size local screenshot and uses its actual dimensions", async () => {
+  const home = await readFile(path.join(root, "index.html"), "utf8");
+  const preview = home.match(/<figure class="preview-frame app-screenshot">([\s\S]*?)<\/figure>/)?.[1];
+  assert.ok(preview, "Missing app preview");
+  const image = preview.match(/<img\b[^>]*src="(assets\/[^"]+\.png)"[^>]*>/);
+  assert.ok(image, "Missing local screenshot");
+  assert.match(image[0], /alt="[^"]*Set up PodWin[^"]*"/i);
+  assert.ok(preview.includes(`href="${image[1]}"`));
+  const png = await readFile(path.join(root, image[1]));
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.ok(image[0].includes(`width="${png.readUInt32BE(16)}"`));
+  assert.ok(image[0].includes(`height="${png.readUInt32BE(20)}"`));
+  assert.doesNotMatch(home, /Interactive illustration with sample data/);
+});
+
+test("the pages disclose availability, requirements, and open-source facts", async () => {
   const home = await readFile(path.join(root, "index.html"), "utf8");
   const docs = await readFile(path.join(root, "docs", "index.html"), "utf8");
-  assert.match(home, /not a screenshot or a live runtime connection/);
+  assert.match(home, /<h2 id="faq-title">What do I need to run it\?<\/h2>/);
   assert.match(home, /Available from the Microsoft Store/);
   assert.match(home, /9P48Q1CXZ8KH/);
-  assert.match(home, /repository is currently private/);
+  assert.match(home, /open source under the Apache License 2\.0/);
+  assert.match(home, /href="https:\/\/github\.com\/swigerb\/PodWin"/);
+  assert.match(home, /Windows 11 24H2 \(build 26100\) or later on x64 or Arm64/);
   for (const page of [home, docs]) {
     assert.match(page, /Apache License 2\.0/);
-    assert.doesNotMatch(page, /license has not been selected|no source-code license has been selected|WSLc 3\.0\.3 or later|Foundation preview|No public installer|No public Store listing/i);
+    assert.doesNotMatch(page, /PodWin 1\.0\b|PODWIN 1\.0\b|repository is currently private|source repository remains private|Windows 11 22H2 or later, x64|license has not been selected|Foundation preview|No public installer|No public Store listing/i);
   }
   assert.match(docs, /does not load or run Compose files/);
   assert.match(docs, /Microsoft Store/);
   assert.match(docs, /9P48Q1CXZ8KH/);
-  assert.match(docs, /Windows 11 22H2 or later/);
-  assert.match(docs, /x64/);
-  assert.match(docs, /Microsoft WSLc 3\.0\.3 or 3\.0\.4/);
+  assert.match(docs, /Windows 11 24H2 \(build 26100\) or later/);
+  assert.match(docs, /x64 or Arm64/);
+  assert.match(docs, /Microsoft WSLc, installed separately/);
+  assert.match(docs, /does not block newer versions/);
   assert.match(docs, /Store package uses MSIX/);
-  assert.match(docs, /Direct \(Velopack\) channel is not released for PodWin 1\.0/);
+  assert.match(docs, /unsigned Direct \(Velopack\) Setup and Portable builds/);
+  assert.match(docs, /net11\.0-windows10\.0\.26100\.0/);
+});
+
+const latestRelease = "https://github.com/swigerb/PodWin/releases/latest";
+const renderRelease = async (release, status = 200) => {
+  const script = await readFile(path.join(root, "assets", "release.js"), "utf8");
+  const fields = { strong: { textContent: "What's new" }, span: { textContent: "" }, a: { href: latestRelease } };
+  const warnings = [];
+  await runInNewContext(script, {
+    AbortSignal,
+    console: { warn: (message) => warnings.push(message) },
+    document: { getElementById: () => ({ querySelector: (selector) => fields[selector] }) },
+    fetch: async (url, options) => {
+      assert.equal(url, "https://api.github.com/repos/swigerb/PodWin/releases/latest");
+      assert.equal(options.credentials, "omit");
+      assert.equal(options.referrerPolicy, "no-referrer");
+      return { ok: status === 200, status, json: async () => release };
+    },
+  });
+  return { title: fields.strong.textContent, summary: fields.span.textContent, href: fields.a.href, warnings };
+};
+
+test("only Docs loads the latest stable release, with a working link even without JavaScript", async () => {
+  for (const { source, url } of pages) {
+    assert.equal(source.includes("assets/release.js"), url.pathname === "/docs/");
+    if (url.pathname === "/docs/") {
+      const callout = source.match(/<div class="callout" id="whats-new">([\s\S]*?)<\/div>/)?.[1];
+      assert.ok(callout?.includes(`href="${latestRelease}"`));
+    }
+  }
+  const release = {
+    draft: false, prerelease: false, tag_name: "v1.6.0",
+    body: "# PodWin 1.6.0\r\n\r\nBetter logs and\r\nkeyboard navigation.\r\n\r\n## Get PodWin\r\nInstall instructions.",
+  };
+  assert.deepEqual(await renderRelease(release), {
+    title: "New in 1.6.0:", summary: "Better logs and keyboard navigation.",
+    href: "https://github.com/swigerb/PodWin/releases/tag/v1.6.0", warnings: [],
+  });
+});
+
+test("Docs picks a concise highlight without exposing markup, runtime pins, or install instructions", async () => {
+  const release = {
+    draft: false, prerelease: false, tag_name: "2.0.0",
+    body: "## What's new\n- WSLc 3.1.0 compatibility\n- <img src=x>\n- **Faster startup.** Details.\n\n## Get PodWin\n- Install now.",
+  };
+  const result = await renderRelease(release);
+  assert.equal(result.title, "New in 2.0.0:");
+  assert.equal(result.summary, "Faster startup.");
+  assert.equal(result.href, "https://github.com/swigerb/PodWin/releases/tag/2.0.0");
+  const noSummary = await renderRelease({ ...release, body: "## Get PodWin\n- Install now." });
+  assert.equal(noSummary.title, "New in 2.0.0");
+  assert.equal(noSummary.summary, "");
+});
+
+test("Docs retains the version-free link when GitHub limits requests or returns an invalid release", async () => {
+  const release = { draft: false, prerelease: false, tag_name: "v2.0.0" };
+  for (const [data, status] of [
+    [null, 403], [{ ...release, draft: true }], [{ ...release, prerelease: true }],
+    [{ ...release, tag_name: "v2.0.0-beta" }], [{ ...release, tag_name: "../other" }],
+  ]) {
+    const result = await renderRelease(data, status);
+    assert.equal(result.title, "What's new");
+    assert.equal(result.summary, "");
+    assert.equal(result.href, latestRelease);
+    assert.equal(result.warnings.length, 1);
+  }
 });
 
 test("the Store call to action, WinGet command, and publisher attribution are complete", async () => {
@@ -159,7 +250,7 @@ test("the privacy policy page covers the distribution facts and is linked locall
   const privacy = await readFile(path.join(root, "privacy", "index.html"), "utf8");
   const home = await readFile(path.join(root, "index.html"), "utf8");
   const docs = await readFile(path.join(root, "docs", "index.html"), "utf8");
-  assert.match(privacy, /Last updated: November 27, 2026/);
+  assert.match(privacy, /Last updated: December 18, 2026/);
   assert.match(privacy, /PodWin is published on the Microsoft Store under the MightyB handle by Brian Swiger \(mightybs\.com\)/);
   assert.match(privacy, /support@podwin\.app/);
   assert.match(privacy, /usage analytics, advertising, behavioral tracking, or remote crash reporting/);
@@ -183,6 +274,7 @@ test("the privacy policy page covers the distribution facts and is linked locall
   assert.match(privacy, /ExcludeProfileDirs/);
   assert.match(privacy, /href="\.\.\/docs\/#remove-retained-data"/);
   assert.match(home, /href="privacy\/">Privacy/);
+  assert.match(home, /href="privacy\/#support"/);
   assert.match(docs, /href="\.\.\/privacy\/">Privacy/);
 });
 
@@ -190,6 +282,8 @@ test("the privacy and support content states the local-only and consent contract
   const privacy = await readFile(path.join(root, "privacy", "index.html"), "utf8");
   assert.match(privacy, /PodWin has zero app telemetry/);
   assert.match(privacy, /local, redacted, size-bounded diagnostics/);
+  assert.match(privacy, /LocalFolder\\logs/);
+  assert.match(privacy, /WSLc registrations can remain/);
   assert.match(privacy, /Diagnostic files remain on your device and are never uploaded/);
   assert.match(privacy, /explicitly confirmed as Running/);
   assert.match(privacy, /explicit consent before it creates, terminates, or otherwise mutates session state/);
@@ -197,7 +291,9 @@ test("the privacy and support content states the local-only and consent contract
   assert.match(privacy, /An agent's MCP request cannot start this removal/);
   const support = privacy.match(/<section id="support">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(support, "Missing support section");
-  assert.match(support, /Windows 11 22H2 or later on x64 with Microsoft WSLc 3\.0\.3 or 3\.0\.4/);
+  assert.match(support, /href="\.\.\/docs\/#requirements"/);
+  assert.match(support, /href="\.\.\/docs\/#troubleshooting"/);
+  assert.match(support, /Windows 11 24H2 or later on x64 or Arm64 with Microsoft WSLc installed separately/);
   assert.match(support, /href="mailto:support@podwin\.app"/);
   assert.match(support, /href="mailto:brian@mightybs\.com"/);
   assert.match(support, /%PROGRAMFILES%\\WSL\\wslc\.exe/);
@@ -206,7 +302,7 @@ test("the privacy and support content states the local-only and consent contract
   assert.match(support, /A timeout, canceled read, or other error is not an empty inventory/);
   assert.match(support, /does not require deleting environment disks, running <code>wsl --shutdown<\/code>, or changing WSL configuration/);
   assert.match(support, /href="https:\/\/github\.com\/swigerb\/podwin\.app\/issues"/);
-  assert.doesNotMatch(support, /github\.com\/swigerb\/PodWin(?:[/"#?]|$)/);
+  assert.match(support, /href="https:\/\/github\.com\/swigerb\/PodWin\/issues"/);
 });
 
 test("retained-data removal instructions cover both channels and registration guards", async () => {
@@ -266,7 +362,7 @@ test("theme bootstrap honors valid overrides and otherwise follows the system", 
   }
 });
 
-test("the copy control writes the displayed WinGet command to the clipboard", async () => {
+test("the WinGet control copies the displayed command or explains how to copy it manually", async () => {
   const script = await readFile(path.join(root, "assets", "site.js"), "utf8");
   const button = {
     hidden: true,
@@ -277,6 +373,8 @@ test("the copy control writes the displayed WinGet command to the clipboard", as
   const command = { textContent: "winget install --id 9P48Q1CXZ8KH --source msstore" };
   const status = { textContent: "" };
   let copied = "";
+  const clipboard = { writeText: async (value) => { copied = value; } };
+  const errors = [];
   const document = {
     querySelectorAll(selector) {
       if (selector === "[data-copy]") return [button];
@@ -286,9 +384,9 @@ test("the copy control writes the displayed WinGet command to the clipboard", as
     getElementById(id) { return id === "winget-command" ? command : status; },
   };
   runInNewContext(script, {
-    console,
+    console: { error: (message, error) => errors.push(error) },
     document,
-    navigator: { clipboard: { writeText: async (value) => { copied = value; } } },
+    navigator: { clipboard },
     URL,
     URLSearchParams,
     window: { isSecureContext: true, location: { href: origin, search: "" } },
@@ -297,4 +395,10 @@ test("the copy control writes the displayed WinGet command to the clipboard", as
   await button.handlers.click();
   assert.equal(copied, command.textContent);
   assert.equal(status.textContent, "Copied to clipboard.");
+
+  const denied = new Error("Clipboard access denied");
+  clipboard.writeText = async () => { throw denied; };
+  await button.handlers.click();
+  assert.deepEqual(errors, [denied]);
+  assert.match(status.textContent, /Select and copy the command manually/);
 });

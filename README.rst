@@ -1,13 +1,13 @@
 PodWin website
 ==============
 
-The website and foundation documentation for PodWin, a native Windows 11 app
+The website and documentation for PodWin, a native Windows 11 app
 for WSLc container management. Canonical site: https://podwin.app/
 
 This is a website-only repository with independent Git history. It contains
 no PodWin application source, native build outputs, installers, credentials,
-or application repository history. The application repository remains private.
-Public website source does not change the application's licensing status.
+or application repository history. The application source is public at
+https://github.com/swigerb/PodWin under the Apache License 2.0.
 
 Local preview
 -------------
@@ -29,8 +29,8 @@ Node.js 24 or later is sufficient; there are no npm dependencies::
     node --test tests\website\site.test.mjs
 
 The checks cover local links, fragment targets, metadata, asset references,
-theme selection, preview-status disclosures, and the publication boundary.
-Browser acceptance also covers responsive layouts, keyboard tab controls,
+theme selection, release and requirement facts, and the publication boundary.
+Browser acceptance also covers responsive layouts, keyboard navigation,
 no-JavaScript navigation, and reduced-motion behavior.
 
 Publishing
@@ -48,14 +48,25 @@ Deployment configuration does not modify the native application's updater.
 Contributions and content
 -------------------------
 
-Use an issue and focused pull request for website changes. Keep foundation
-capabilities and limitations accurate; planned features are not available
-features. Keep Store links, package identifiers, and installation instructions
-aligned with the live Microsoft Store listing.
+Use an issue and focused pull request for website changes. Keep capabilities
+and limitations accurate against the released app; planned features are not
+available features. Don't name specific WSLc versions: PodWin supports newer
+WSLc releases as Microsoft ships them. Keep Store links, package identifiers,
+and installation instructions aligned with the live Microsoft Store listing.
 
-The inventory illustration uses sample data and is not an app screenshot.
-The artwork is supplied by the PodWin owner; no third-party app assets or
-fonts are redistributed. No separate brand-asset license is granted.
+Keep PodWin version numbers out of page copy, metadata, and examples. The
+Docs page reads the latest stable release from GitHub for **What's new**.
+Start release notes with a short, plain-text paragraph after the title.
+The site can also use the first suitable bullet under **What's new**,
+**What changed**, or **Highlights**. Keep the summary under 240 characters
+and omit version numbers. If the request fails or JavaScript is off, the
+link to the latest release still works. Other content, including the
+roadmap and requirements, needs editorial review when features change.
+
+The home page shows the running app's first-run setup checklist. See the
+`capture source and replacement guidance <tools/website/DEPLOYMENT.rst>`_.
+The PodWin owner supplies the artwork. No third-party app assets or fonts
+are redistributed. No separate brand-asset license is granted.
 
 The site has no analytics, advertising, tracking cookies, or third-party
 embedded scripts. GitHub Pages handles hosting under GitHub's privacy terms.
