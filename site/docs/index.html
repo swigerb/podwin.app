@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../assets/theme.js"></script>
   <title>Documentation | PodWin</title>
-  <meta name="description" content="PodWin 1.0 documentation: Microsoft Store availability, Windows and WSLc requirements, session safety, supported workflows, and limitations.">
+  <meta name="description" content="PodWin documentation: Microsoft Store availability, Windows and WSLc requirements, session safety, supported workflows, and limitations.">
   <meta name="theme-color" content="#101c30">
   <link rel="canonical" href="https://podwin.app/docs/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PodWin">
   <meta property="og:title" content="Documentation | PodWin">
-  <meta property="og:description" content="Get to know PodWin 1.0. Requirements, Store installation, supported workflows, and honest boundaries.">
+  <meta property="og:description" content="Learn how to install PodWin, connect to WSLc, run containers, and use Agent Sandboxes.">
   <meta property="og:url" content="https://podwin.app/docs/">
   <meta property="og:image" content="https://podwin.app/assets/podwin-banner.png">
   <meta property="og:image:alt" content="The blue and teal PodWin capsule logo and wordmark.">
@@ -21,90 +21,106 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/site.js" defer></script>
+  <script src="../assets/release.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../" aria-label="PodWin home"><img class="brand-dark" src="../assets/podwin-horizontal-dark.png" alt="PodWin" width="1600" height="480"><img class="brand-light" src="../assets/podwin-horizontal-light.png" alt="PodWin" width="1600" height="480"></a>
-      <nav aria-label="Main navigation"><a href="../#preview">The preview</a><a href="./" aria-current="page">Docs</a><a href="../#roadmap">Roadmap</a><a href="../privacy/">Privacy</a><a class="nav-github" href="https://github.com/swigerb/podwin.app" title="Website source">GitHub <span aria-hidden="true">&#8599;</span></a></nav>
+      <nav aria-label="Main navigation"><a href="../#preview">The app</a><a href="./" aria-current="page">Docs</a><a href="../#roadmap">Roadmap</a><a href="../privacy/">Privacy</a><a class="nav-github" href="https://github.com/swigerb/PodWin" title="PodWin source on GitHub">GitHub <span aria-hidden="true">&#8599;</span></a></nav>
       <button class="theme-toggle" type="button" aria-label="Switch to light theme" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
     </div>
   </header>
   <main class="container docs-layout" id="main">
     <nav class="docs-sidebar" aria-label="Documentation sections">
-      <p class="eyebrow">PODWIN 1.0 DOCS</p>
-      <a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#development">Build from source</a><a href="#first-connection">First connection</a><a href="#boundaries">Scope and limitations</a><a href="#troubleshooting">Troubleshooting</a><a href="#remove-retained-data">Remove retained PodWin data</a><a href="#privacy">Privacy</a><a href="#distribution">Distribution and licensing</a><a href="#resources">Project and resources</a>
+      <p class="eyebrow">PODWIN DOCS</p>
+      <a href="#whats-new">What's new</a>
+      <a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#first-connection">First connection</a><a href="#workflows">Everyday workflows</a><a href="#boundaries">Scope and limitations</a><a href="#troubleshooting">Troubleshooting</a><a href="#remove-retained-data">Remove retained PodWin data</a><a href="#privacy">Privacy</a><a href="#distribution">Distribution and licensing</a><a href="#development">Build from source</a><a href="#resources">Project and resources</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="docs-content">
       <p class="eyebrow">PODWIN / DOCUMENTATION</p>
       <h1>A good place to begin.</h1>
-      <p class="docs-lead">PodWin 1.0 is a native Windows 11 app for discovering and managing WSLc containers, with opt-in local Agent Sandboxes for coding tools.</p>
-      <div class="callout"><p><strong>Available from the Microsoft Store.</strong> PodWin 1.0 is an x64 app for Windows 11 22H2 or later with Microsoft WSLc 3.0.3 or 3.0.4.</p></div>
+      <p class="docs-lead">PodWin is a free, open-source, native Windows 11 app for discovering and managing WSLc containers, with opt-in local Agent Sandboxes for coding tools.</p>
+      <div class="callout" id="whats-new">
+        <p aria-live="polite" aria-atomic="true"><strong>What's new</strong> <span></span></p>
+        <p><a href="https://github.com/swigerb/PodWin/releases/latest">Read the release notes on GitHub</a>. The Microsoft Store offers each release after certification.</p>
+      </div>
 
       <section id="overview">
-        <h2>What PodWin 1.0 does</h2>
-        <p>Discover a WSLc session, confirm the connection, and browse its containers and images. In a session PodWin owns, you can also pull an image, check whether the session is running, or terminate it. PodWin asks before it acts.</p>
-        <p>Use the command palette (<kbd>Ctrl+K</kbd>) to get around, or open the user guide from Settings &gt; About PodWin. Settings also lets you choose light, dark, or system appearance.</p>
+        <h2>What PodWin does</h2>
+        <p>Connect to an existing WSLc session to inspect containers, images, and volumes. Open <strong>Environment</strong> to check your setup and see which actions are available.</p>
+        <p>In the session PodWin owns, you can also pull images, run and manage containers, inspect networks, read resource usage, and watch session events. Connecting to another session doesn't give PodWin ownership of it.</p>
+        <p>Use the command palette (<kbd>Ctrl+K</kbd>) to get around, <kbd>Ctrl+1</kbd> through <kbd>Ctrl+6</kbd> to switch pages, and <kbd>Ctrl+,</kbd> for Settings. Press <kbd>F1</kbd> or choose <strong>Help</strong> to open the built-in user guide. Settings also lets you choose light, dark, or Windows-managed appearance.</p>
       </section>
       <section id="requirements">
         <h2>Requirements</h2>
-        <div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">Component</th><th scope="col">Current baseline</th></tr></thead><tbody>
-          <tr><td>Operating system</td><td>Windows 11 22H2 or later.</td></tr>
-          <tr><td>Architecture</td><td>x64.</td></tr>
-          <tr><td>Container runtime</td><td>Microsoft WSLc 3.0.3 or 3.0.4, installed separately. PodWin never installs or changes WSL.</td></tr>
+        <div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">Component</th><th scope="col">Microsoft Store edition</th></tr></thead><tbody>
+          <tr><td>Operating system</td><td>Windows 11 24H2 (build 26100) or later.</td></tr>
+          <tr><td>Architecture</td><td>x64 or Arm64. PodWin runs natively on both.</td></tr>
+          <tr><td>Container runtime</td><td>Microsoft WSLc, installed separately from PodWin. Install or update <a href="https://learn.microsoft.com/windows/wsl/wsl-container">Windows Subsystem for Linux (WSL)</a> to get the WSLc client. PodWin never installs, updates, or changes WSL.</td></tr>
         </tbody></table></div>
-        <p id="runtime-limits"><strong>Supported runtime:</strong> PodWin uses Microsoft WSLc 3.0.3 or 3.0.4. PodWin reports other version mismatches rather than silently changing the runtime.</p>
-        <p class="section-note">A detected CLI does not prove that the WSL components or an existing session are healthy. PodWin can still be used for dependency diagnosis without a session.</p>
-      </section>
-      <section id="development">
-        <h2>Build from source</h2>
-        <p>Building from source is for contributors with access to the project repository. Store users should install PodWin from the <a href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH">Microsoft Store</a>. Run these commands in a Windows PowerShell terminal.</p>
-        <div class="code-block">
-          <div class="code-heading"><span>POWERSHELL / DEVELOPMENT</span><button class="copy-button" type="button" data-copy="build-commands" hidden>Copy commands</button></div>
-          <pre><code id="build-commands"># Obtain the PodWin source through an approved private-access workspace.
-cd PodWin
-dotnet test tests\PodWin.Core.Tests\PodWin.Core.Tests.csproj
-dotnet build src\PodWin.App\PodWin.App.csproj
-&amp; .\src\PodWin.App\bin\Debug\net10.0-windows10.0.26100.0\win-x64\PodWin.exe</code></pre>
-        </div>
-        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
-        <p>The project uses public nuget.org packages. No Visual Studio extension is required. If a restore fails, see the repository README for supported troubleshooting; never disable TLS verification.</p>
+        <p id="runtime-limits"><strong>Newer than tested:</strong> PodWin accepts current WSLc releases and does not block newer versions as Microsoft ships them. After discovery, you may see this notice for a newer WSLc client or an untested Windows build. You can keep working.</p>
+        <p>PodWin checks the client and the installed runtime separately. Discovery can work even when your PC isn't ready to create a session, pull an image, run containers, or use Agent Sandboxes. If a component is missing, unreadable, or too old, check the reason shown in PodWin.</p>
       </section>
       <section id="first-connection">
         <h2>Your first connection</h2>
         <ol>
-          <li><strong>Discover.</strong> Open PodWin and discover existing WSLc sessions. Discovery does not create a session or change global WSL settings.</li>
-          <li><strong>Select.</strong> Choose the exact existing session you want to inspect. PodWin does not silently fall back to a default session.</li>
-          <li><strong>Confirm.</strong> Review the connection prompt. Reading inventory can activate an idle session's VM, so connecting is a deliberate action.</li>
-          <li><strong>Inspect.</strong> Read the container or image inventory. Where logs are supported, open a container's Logs tab and choose <strong>Follow</strong> to start reading or <strong>Stop</strong> to finish.</li>
+          <li><strong>Discover.</strong> Open PodWin. It checks prerequisites and lists existing WSLc sessions without creating one. The setup card walks you through the checks, session storage, and connection.</li>
+          <li><strong>Select.</strong> In the title bar, choose an existing session to inspect. To use PodWin's own session, choose <strong>Create session</strong> the first time or <strong>Reconnect</strong> to reuse retained storage. Choose <strong>Check state</strong> if prompted.</li>
+          <li><strong>Confirm.</strong> Review the connection prompt. Reading inventory can start an idle session's VM, so connecting is a deliberate action.</li>
+          <li><strong>Inspect.</strong> On <strong>Containers</strong>, choose <strong>Details</strong> for a container. Open <strong>Logs</strong> and choose <strong>Start following logs</strong>, then <strong>Stop</strong> to finish.</li>
         </ol>
         <div class="callout"><p><strong>Logs can contain secrets.</strong> Opening the Logs tab does not start a read. Check the text before copying it, and leave private logs out of public issues.</p></div>
+      </section>
+      <section id="workflows">
+        <h2>Everyday workflows</h2>
+        <h3>Run a container</h3>
+        <p>In the running PodWin-owned session, open <strong>Images</strong>. If you need an image, choose <strong>Pull image</strong> and confirm the public image reference. Once the image is in the list, open its menu and choose <strong>Run</strong>.</p>
+        <p>Name the container and enter any command arguments, one per line. You can publish one TCP port to this PC only (<code>127.0.0.1</code>). Review the image, session, name, arguments, and port, then confirm. Run never pulls an image, retries, or deletes a container on its own. If the container was created but didn't start, check <strong>Containers</strong> before trying again.</p>
+        <h3>Manage containers and images</h3>
+        <p>Filter by name, image, or ID. In the PodWin-owned session, you can start, stop, restart, or delete a container after reviewing the target. Open a published loopback port in your default browser to check a local service.</p>
+        <p>On <strong>Images</strong>, remove an individual image or choose <strong>Remove unused images</strong> to review a cleanup list. Stopped containers count toward usage. Cleanup never forces removal.</p>
+        <h3>Check usage and events</h3>
+        <p>On <strong>Containers</strong>, choose <strong>Read resource usage</strong> and confirm to see one CPU and memory snapshot for the running containers in PodWin's session. To watch new events instead, open the session controls in the title bar, choose <strong>Watch session events</strong>, then <strong>Start watching</strong>. Earlier events aren't included.</p>
+        <h3>Volumes and networks</h3>
+        <p>Inspect volumes in the connected session. Values are redacted by default. You can delete a volume only when no container uses it. To inspect networks, confirm that PodWin's own session is running. PodWin checks the inventory again before deleting an unused, non-reserved network. It doesn't force-delete or bulk-prune volumes or networks.</p>
+        <h3>Agent Sandboxes and MCP</h3>
+        <p>On <strong>Agent Sandboxes</strong>, choose <strong>Enable MCP for this launch</strong> to let a local coding agent request sandboxes over a named pipe. The server is off by default. An agent can list sandboxes without a prompt, but each create, execute, or destroy request needs your confirmation.</p>
+        <p>Sandbox containers run with networking disabled. <strong>Kill Switch</strong> stops one sandbox immediately and keeps its storage. Destroy removes the container but also keeps its storage. Use <a href="#remove-retained-data">Remove retained data</a> separately.</p>
+        <p>On supported x64 PCs, choose <strong>Try in sandbox</strong> from an image's menu for a short trial without MCP. After you confirm, PodWin pulls the image into a separate session and runs <code>cat /etc/os-release</code> with networking disabled. Unlike Run, it doesn't reuse the local image. Stopping the trial keeps the sandbox's storage.</p>
       </section>
       <section id="boundaries">
         <h2>Scope and limitations</h2>
         <p>PodWin is purpose-built for Microsoft WSLc sessions and local coding-agent sandboxes.</p>
-        <div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">Available in PodWin 1.0</th><th scope="col">Future roadmap</th></tr></thead><tbody>
-          <tr><td>Discover existing sessions; create, reconnect to, check, or terminate the session PodWin owns</td><td>Signed Direct releases</td></tr>
-          <tr><td>Browse containers and images, follow logs, and pull supported images</td><td>Broader runtime qualification</td></tr>
-          <tr><td>Read networks and redacted volume inventory for a qualified running owned session</td><td>Network allowlisting beyond deny-all and owned VHDX reclamation</td></tr>
-          <tr><td>Opt in to local Agent Sandboxes; the MCP listener is off by default and requests require confirmation</td><td>Completed accessibility qualification</td></tr>
+        <div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">Available now</th><th scope="col">Future roadmap</th></tr></thead><tbody>
+          <tr><td>Discover existing sessions; create, reconnect to, check, or terminate the session PodWin owns</td><td>Network allowlisting beyond deny-all for Agent Sandboxes</td></tr>
+          <tr><td>Browse and inspect containers, images, and volumes; follow logs; read networks for a running owned session</td><td>Token metering for Agent Sandboxes</td></tr>
+          <tr><td>Run a local image; start, stop, restart, or delete containers; pull, remove, and clean up images</td><td>Reclaim space in sandbox virtual disks</td></tr>
+          <tr><td>Delete unused volumes and non-reserved, unused networks; read resource usage; watch session events</td><td>Native-speaker review of German, Spanish, French, and Japanese translations</td></tr>
+          <tr><td>Opt in to local Agent Sandboxes; confirm each create, execute, or destroy request</td><td>Complete accessibility testing, including Run with Narrator</td></tr>
         </tbody></table></div>
-        <p class="section-note">PodWin does not load or run Compose files. Available features are limited to the documented WSLc workflows.</p>
+        <p class="section-note">PodWin is not a Docker Engine client and makes no Docker API, Kubernetes, or Compose compatibility claim. PodWin does not load or run Compose files. Registry sign-in and private-registry pulls aren't available. Run doesn't offer mounts or environment variables.</p>
+        <p class="section-note">PodWin ships in English. German, Spanish, French, and Japanese translations for consent, allowlist, and trial text await native-speaker review. Run, Start, and Restart are enabled on Arm64 but still need verification on Arm64 hardware.</p>
       </section>
       <section id="troubleshooting">
         <h2>Troubleshooting</h2>
         <h3>WSLc is missing or discovery fails</h3>
-        <p>Check that the required WSLc runtime is installed at the standard Microsoft WSL location. PodWin does not install it for you. Follow the <a href="https://learn.microsoft.com/windows/wsl/wsl-container">official WSL container guidance</a> and use the exact diagnostic shown in the app.</p>
+        <p>Check that Microsoft WSLc is installed at the standard location, <code>%PROGRAMFILES%\WSL\wslc.exe</code>. PodWin does not install, update, or elevate it for you. Follow the <a href="https://learn.microsoft.com/windows/wsl/wsl-container">official WSL container guidance</a>, fix the exact prerequisite shown in the app, and choose <strong>Retry discovery</strong> (<kbd>Alt+D</kbd>). Retrying repeats read-only checks only.</p>
+        <h3>Prerequisites need attention after a WSL update</h3>
+        <p>If an older PodWin build rejects a newer WSLc client, update PodWin from the Microsoft Store and choose <strong>Check again</strong>. Current builds show a <strong>Newer than tested</strong> notice instead of blocking discovery. You don't need to downgrade WSLc.</p>
         <h3>No sessions or containers are listed</h3>
         <p>Discovery lists existing WSLc sessions; it does not create one. If you need a new session, use <strong>Create session</strong> to create the one PodWin owns. Otherwise, connect to the existing session you intended to inspect. A reported error is a failed read, not evidence that the session is empty.</p>
+        <h3>An action is unavailable</h3>
+        <p>Some actions need the PodWin-owned session, a confirmed Running state, or a Windows build and WSLc runtime that support them. PodWin shows the reason with the disabled action. Follow it, for example by using <strong>Reconnect</strong> and <strong>Check state</strong> in the title-bar session controls.</p>
         <h3>A read is canceled, times out, or reaches its output limit</h3>
-        <p>The process boundary deliberately caps execution time and output. Read the surfaced error and retry only when appropriate. Do not interpret a canceled or truncated operation as a complete inventory.</p>
+        <p>PodWin limits how long a read can run and how much output it can return. Check the error before retrying. A canceled or truncated read isn't a complete inventory.</p>
       </section>
       <section id="remove-retained-data">
         <h2>Remove retained PodWin data</h2>
-        <p>PodWin retains owned-session disks and ownership records outside the app. Agent Sandbox disks and ownership records are also retained. Removing this data manually requires care: close or uninstall PodWin, then verify the exact WSLc registration is absent before deleting any files.</p>
+        <p>PodWin keeps session and sandbox disks and ownership records outside the app. <strong>Remove empty folder</strong> only removes a verified empty session folder after you confirm. It can't delete a retained session disk or ownership record.</p>
+        <p>For a stopped Agent Sandbox, use <strong>Remove retained data</strong> on the Agent Sandboxes page first. Only use the manual steps below for owned sessions or sandbox data PodWin cannot verify. Close or uninstall PodWin, then verify the exact WSLc registration is absent before deleting any files.</p>
 
         <h3>Direct owned sessions</h3>
         <ol>
@@ -136,7 +152,7 @@ dotnet build src\PodWin.App\PodWin.App.csproj
         <p class="section-note">Never remove the <code>.podwin</code> root, a PodWin owned-session root, or an unrelated sandbox folder as a settings reset or troubleshooting shortcut.</p>
 
         <h3>Repair retained storage access</h3>
-        <p><strong>The retained session path named by PodWin does not have the required private access policy.</strong> PodWin refuses to open or create retained session data at that path. For Direct, the error can name <code>%LOCALAPPDATA%\PodWin.Sessions.Direct</code>, its <code>storage</code> directory, <code>storage\storage.vhdx</code>, or <code>owner-v2.json</code>. For Store, it can also name <code>%USERPROFILE%\.podwin</code>, <code>%USERPROFILE%\.podwin\PodWin.Sessions.Store</code>, its <code>storage</code> directory, <code>storage\storage.vhdx</code>, <code>owner-v2.json</code>, or a private sandbox root. Repair only the file or folder named in the error message:</p>
+        <p><strong>The retained session path named by PodWin does not have the required private access policy.</strong> PodWin refuses to open or create retained session data at that path. When the path is one of PodWin's own private session or sandbox folders, PodWin offers <strong>Repair access</strong>: review the exact folder and account, then confirm. PodWin removes inherited permissions and gives only your Windows account full control, without deleting, moving, or creating files. Use the manual steps below only when PodWin can't repair the path in the app. For Direct, the error can name <code>%LOCALAPPDATA%\PodWin.Sessions.Direct</code>, its <code>storage</code> directory, <code>storage\storage.vhdx</code>, or <code>owner-v2.json</code>. For Store, it can also name <code>%USERPROFILE%\.podwin</code>, <code>%USERPROFILE%\.podwin\PodWin.Sessions.Store</code>, its <code>storage</code> directory, <code>storage\storage.vhdx</code>, <code>owner-v2.json</code>, or a private sandbox root. Repair only the file or folder named in the error message:</p>
         <ol>
           <li>Close PodWin.</li>
           <li>In File Explorer, open <strong>Properties &gt; Security &gt; Advanced</strong> for the path named in the error message. Confirm that the owner is the signed-in Windows account.</li>
@@ -149,20 +165,35 @@ dotnet build src\PodWin.App\PodWin.App.csproj
       <section id="privacy">
         <h2>Privacy and your environment</h2>
         <p>PodWin sends no app telemetry and does not automatically save container log output. It keeps bounded, redacted diagnostic logs on your device; find them in Settings &gt; Privacy and diagnostics. WSLc is a separate Microsoft runtime with its own data handling.</p>
-        <p>This website has no analytics, advertising, tracking cookies, third-party fonts, or embedded third-party scripts. The theme control operates in the current page and URL; it does not store a tracking identifier. GitHub Pages serves the site and may process request information under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. Links to GitHub and other resources take you to those providers.</p>
+        <p>This website has no analytics, advertising, tracking cookies, third-party fonts, or embedded third-party scripts. The theme control operates in the current page and URL; it does not store a tracking identifier. GitHub Pages serves the site. This page requests the latest public release notes from GitHub for <a href="#whats-new">What's new</a>. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
         <p>To remove retained owned-session or Agent Sandbox data, follow <a href="#remove-retained-data">Remove retained PodWin data</a>. The steps include the required WSLc registration checks.</p>
         <p>This describes current behavior. Read the <a href="../privacy/">public privacy policy</a> for the distribution policy and storage details.</p>
       </section>
       <section id="distribution">
         <h2>Distribution and licensing</h2>
-        <p>PodWin is free to use. The app is licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>; its source repository remains private. Third-party components keep their own licenses.</p>
-        <p>PodWin 1.0 is available from the <a href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH">Microsoft Store</a> (Store ID 9P48Q1CXZ8KH). The Store package uses MSIX and supports x64. Microsoft Store manages updates.</p>
-        <p>The Direct (Velopack) channel is not released for PodWin 1.0. This release is distributed through the Microsoft Store.</p>
+        <p>PodWin is free to use and open source under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. Its <a href="https://github.com/swigerb/PodWin">source code</a> is public on GitHub. Third-party components keep their own licenses.</p>
+        <p>PodWin is available from the <a href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH">Microsoft Store</a> (Store ID 9P48Q1CXZ8KH), the supported channel. The Store package uses MSIX with native x64 and Arm64 packages, and Microsoft Store manages updates. Microsoft makes each new release available in the Store after certification.</p>
+        <p><a href="https://github.com/swigerb/PodWin/releases/latest">GitHub Releases</a> also offers unsigned Direct (Velopack) Setup and Portable builds for x64 and Arm64, with SHA-256 checksums and build provenance. These are not the supported install channel. Windows SmartScreen may warn. Direct builds can launch on Windows 11 22H2 (build 22621) or later, but PodWin-owned sessions, image pulls, container actions, and Agent Sandboxes require 24H2 or later.</p>
+      </section>
+      <section id="development">
+        <h2>Build from source</h2>
+        <p>Building from source is for contributors; most people should install PodWin from the <a href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH">Microsoft Store</a>. You need Windows 11 22H2 or later and the .NET SDK version pinned in the repository's <code>global.json</code>. Run these commands in a Windows PowerShell terminal.</p>
+        <div class="code-block">
+          <div class="code-heading"><span>POWERSHELL / DEVELOPMENT</span><button class="copy-button" type="button" data-copy="build-commands" hidden>Copy commands</button></div>
+          <pre><code id="build-commands">git clone --branch main https://github.com/swigerb/PodWin.git
+cd PodWin
+dotnet test tests\PodWin.Core.Tests\PodWin.Core.Tests.csproj
+dotnet build src\PodWin.App\PodWin.App.csproj
+&amp; .\src\PodWin.App\bin\Debug\net11.0-windows10.0.26100.0\win-x64\PodWin.exe</code></pre>
+        </div>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        <p>These commands build the x64 app from <code>main</code>. To build a specific release, replace <code>main</code> with its Git tag. For other targets, see the <a href="https://github.com/swigerb/PodWin/blob/main/docs/development.rst">development guide</a>. To contribute, start from the <code>dev</code> branch and follow the <a href="https://github.com/swigerb/PodWin/blob/main/CONTRIBUTING.rst">contributing guide</a>.</p>
       </section>
       <section id="resources">
         <h2>Project and resources</h2>
         <ul>
-          <li><a href="https://github.com/swigerb/podwin.app">Public website source</a> and <a href="https://github.com/swigerb/podwin.app/issues">website corrections and feedback</a>. This repository contains the site only, not the application source.</li>
+          <li><a href="https://github.com/swigerb/PodWin">PodWin source code</a>, <a href="https://github.com/swigerb/PodWin/releases">release notes</a>, and the <a href="https://github.com/swigerb/PodWin/issues">PodWin issue tracker</a> for non-sensitive bugs and feature requests.</li>
+          <li><a href="https://github.com/swigerb/podwin.app">Public website source</a> and <a href="https://github.com/swigerb/podwin.app/issues">website corrections and feedback</a>.</li>
           <li><a href="https://learn.microsoft.com/windows/wsl/wsl-container">Microsoft WSL container documentation</a> and <a href="https://wsl.dev/">WSL developer documentation</a>.</li>
           <li><a href="https://learn.microsoft.com/windows/apps/winui/winui3/">WinUI 3</a>, <a href="https://fluent2.microsoft.design/">Fluent 2</a>, and <a href="https://docs.velopack.io/">Velopack</a>.</li>
         </ul>
@@ -173,10 +204,10 @@ dotnet build src\PodWin.App\PodWin.App.csproj
         <ul>
           <li>Help with PodWin: <a href="mailto:support@podwin.app">support@podwin.app</a></li>
           <li>General questions: <a href="mailto:info@podwin.app">info@podwin.app</a></li>
-          <li>Report a security issue privately: <a href="mailto:security@podwin.app">security@podwin.app</a></li>
+          <li>Report a security issue privately: <a href="https://github.com/swigerb/PodWin/security/advisories/new">GitHub private vulnerability reporting</a> or <a href="mailto:security@podwin.app">security@podwin.app</a></li>
           <li>Privacy questions: <a href="mailto:privacy@podwin.app">privacy@podwin.app</a></li>
         </ul>
-        <p>Please email security reports rather than opening a public issue. Leave passwords, tokens, and private logs out of your first message.</p>
+        <p>Please report security issues privately rather than opening a public issue. Leave passwords, tokens, and private logs out of your first message.</p>
       </section>
       <a class="back-link" href="../">&#8592; Back to PodWin</a>
     </div>

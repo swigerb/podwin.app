@@ -25,11 +25,18 @@ This repository contains website validation only, not native app CI.
 Content and assets
 ------------------
 
-The site reflects the application's documented foundation. Its application
-source is private; only owner-approved public product details belong here.
-Do not add download links, open-source claims, a Store badge, or an update URL
-before the corresponding release/license decisions. The inventory illustration
-is explicitly labeled synthetic, not an application screenshot.
+The site reflects the released application. Its application source is public
+at https://github.com/swigerb/PodWin; fact-check site copy against the
+released version's README, user guide, and release notes before publishing.
+
+``site/assets/podwin-setup.png`` shows the first-run checklist in the light
+theme. It is a lossless crop of the `Arm64 qualification capture
+<https://github.com/swigerb/PodWin/blob/9423c698541ecfd0e4b24d6e4837174ae346d1d6/evidence/arm64/2026-12-15-7bc37db/screenshots/real-wslc/B8-1-light-100-containers.png>`_
+from the 1.4.1 probe, not the final 1.5.0 binary. ``MainWindow.xaml`` and
+``FirstRunSetupViewModel.cs`` are identical in that probe and v1.5.0.
+The crop starts at (382, 412) and measures 1368 by 402 pixels. Use a real
+app capture without personal data or version notices when replacing it.
+Update the dimensions, alt text, and full-size link together.
 
 The owner supplied the PodWin original-art PNG exports and website icons.
 The horizontal suffix denotes the intended background. Their source is the
@@ -122,10 +129,9 @@ Acceptance
 Keep Velopack unchanged
 ----------------------
 
-The current app has no configured update feed. This website is not a
-Velopack feed and does not provide /releases/. A future GitHub Releases
-source or CDN needs its own signed-release and updater implementation.
-Do not point the updater at an HTML page or create a fictional feed URL.
+Installed Direct builds check GitHub Releases on request. The Store manages
+Store updates. This website is not a Velopack feed and does not provide
+/releases/. Do not point the updater at an HTML page.
 
 References
 ----------
