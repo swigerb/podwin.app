@@ -250,7 +250,7 @@ test("the privacy policy page covers the distribution facts and is linked locall
   const privacy = await readFile(path.join(root, "privacy", "index.html"), "utf8");
   const home = await readFile(path.join(root, "index.html"), "utf8");
   const docs = await readFile(path.join(root, "docs", "index.html"), "utf8");
-  assert.match(privacy, /Last updated: December 18, 2026/);
+  assert.match(privacy, /Last updated: December 24, 2026/);
   assert.match(privacy, /PodWin is published on the Microsoft Store under the MightyB handle by Brian Swiger \(mightybs\.com\)/);
   assert.match(privacy, /support@podwin\.app/);
   assert.match(privacy, /usage analytics, advertising, behavioral tracking, or remote crash reporting/);
@@ -289,6 +289,14 @@ test("the privacy and support content states the local-only and consent contract
   assert.match(privacy, /explicit consent before it creates, terminates, or otherwise mutates session state/);
   assert.match(privacy, /local MCP server is opt-in and its listener is off by default/);
   assert.match(privacy, /An agent's MCP request cannot start this removal/);
+  const registry = privacy.match(/<p id="registry-requests">[\s\S]*?Downloading an image needs your confirmation\./)?.[0];
+  assert.ok(registry, "Missing public registry requests");
+  assert.match(registry, /only when you ask it to look up an image/);
+  for (const host of ["mcr.microsoft.com", "hub.docker.com", "auth.docker.io", "registry-1.docker.io", "quay.io"]) {
+    assert.ok(registry.includes(`<code>${host}</code>`), `Missing registry host: ${host}`);
+  }
+  assert.match(registry, /PodWin gives it only to <code>registry-1\.docker\.io<\/code>/);
+  assert.match(registry, /PodWin follows no redirect, never repeats a request on its own, and logs or saves neither your search text nor results/);
   const support = privacy.match(/<section id="support">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(support, "Missing support section");
   assert.match(support, /href="\.\.\/docs\/#requirements"/);
