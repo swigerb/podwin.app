@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../assets/theme.js"></script>
   <title>Privacy policy | PodWin</title>
-  <meta name="description" content="The PodWin privacy policy: zero telemetry, local redacted diagnostics, consent controls, and support.">
+  <meta name="description" content="The PodWin privacy policy: zero telemetry, local redacted diagnostics, public registry lookups, consent controls, and support.">
   <meta name="theme-color" content="#101c30">
   <link rel="canonical" href="https://podwin.app/privacy/">
   <meta property="og:type" content="website">
@@ -60,7 +60,7 @@
     <div class="docs-content">
       <p class="eyebrow">PODWIN / PRIVACY</p>
       <h1>Privacy policy</h1>
-      <p class="docs-lead">Last updated: December 18, 2026</p>
+      <p class="docs-lead">Last updated: December 24, 2026</p>
 
       <section id="publisher">
         <h2>Who publishes PodWin</h2>
@@ -77,7 +77,7 @@
 
       <section id="local-storage">
         <h2>What PodWin stores and where</h2>
-        <p>PodWin saves appearance and window settings, the CPU and memory choices for its owned session after you create it, and, if you choose them, Agent Sandbox defaults. It does not save container output or log snapshots automatically.</p>
+        <p>PodWin saves appearance and window settings, the CPU and memory choices for its owned session after you create it, and, if you choose them, Agent Sandbox defaults. Beside the settings file, <code>image-lists.json</code> keeps the image references in your <strong>Recent</strong> and <strong>Pinned</strong> lists and your answers to registry notices. It does not save container output, log snapshots, or registry search text and results automatically.</p>
         <p>The Direct build stores settings at <code>%LOCALAPPDATA%\PodWin.Settings.Direct\settings.json</code> and redacted diagnostics at <code>%LOCALAPPDATA%\PodWin\logs</code>. Direct settings survive uninstall. Direct uninstall removes its diagnostic logs with the app installation data.</p>
         <p>The Store build saves settings in the package's <code>LocalFolder</code> and diagnostics in <code>LocalFolder\logs</code>. Windows removes that package-local data when the Store app is reset or uninstalled.</p>
         <p>Owned-session and Agent Sandbox storage is separate from package and settings data:</p>
@@ -101,6 +101,15 @@
         <p>The installed Direct build checks for stable releases on GitHub only when you request it. It does not poll in the background or apply updates automatically. A download requires your confirmation, and GitHub can receive request metadata such as your source IP address.</p>
         <p>The Store build uses Microsoft Store-managed updates and excludes the Direct update code and Velopack. It performs no in-app update check.</p>
         <p>Connecting to or changing a WSLc session is a deliberate action. PodWin shows a confirmation before an inventory read can activate an idle session and requires explicit consent before it creates, terminates, or otherwise mutates session state. Session and sandbox operations requested by an AI agent are not user consent.</p>
+        <p id="registry-requests">PodWin contacts a public container registry only when you ask it to look up an image. In <strong>Pull image</strong>, after you allow a registry in a notice that names it, PodWin sends HTTPS requests to it when you choose <strong>Search</strong> or <strong>Look up</strong>, open a repository, apply a tag filter, look up a tag, or choose <strong>Show more</strong>:</p>
+        <ul>
+          <li>Microsoft Artifact Registry (<code>mcr.microsoft.com</code>)</li>
+          <li>Docker Hub (<code>hub.docker.com</code>, plus <code>auth.docker.io</code> and <code>registry-1.docker.io</code> to read your anonymous pull limit)</li>
+          <li>Quay.io (<code>quay.io</code>)</li>
+        </ul>
+        <p>A request holds the repository or tag you open or look up; Quay.io also gets your search text and tag filter; Microsoft Artifact Registry gets none, because PodWin searches its public list on your PC. Each registry receives your PC's IP address and the program name PodWin.</p>
+        <p>PodWin sends no account, cookie, or identifier of you or your PC; the only token is the anonymous one that <code>auth.docker.io</code> issues for the pull limit, and PodWin gives it only to <code>registry-1.docker.io</code>. PodWin follows no redirect, never repeats a request on its own, and logs or saves neither your search text nor results.</p>
+        <p>Your answer to the notice is saved in the file of your <strong>Recent</strong> and <strong>Pinned</strong> images; Store Reset removes it, and you can take it back. PodWin still sends no telemetry. Downloading an image needs your confirmation.</p>
         <p>For <strong>Pull image</strong>, PodWin sends the exact image reference to the chosen public registry only after consent and only when the PodWin-owned session is confirmed Running. The registry receives associated network information such as your source IP address. This release does not support private registry credentials. PodWin does not send settings or diagnostics to the registry.</p>
         <p>Network list and inspect reads use the local WSLc runtime, are read-only, and require a channel-owned session you explicitly confirmed as Running. PodWin does not enable these reads for an external session or change host network configuration. Deleting an unused network is a separate action that names the exact network and requires your confirmation.</p>
         <p>Agent Sandboxes are available in both the Direct and Store builds. Creating a sandbox pulls the requested public image after consent. The sandbox containers run with networking disabled. PodWin doesn't offer a list of allowed destinations or guarantee secure isolation. On supported x64 PCs, <strong>Try in sandbox</strong> also pulls an image into a separate session after you confirm, even when MCP is off.</p>
@@ -115,7 +124,7 @@
       <section id="controls">
         <h2>Your controls</h2>
         <p>You choose what PodWin displays and what information you copy or share. A log snapshot leaves PodWin only when you choose Copy or Save. Copy puts the snapshot on the Windows clipboard. Save writes it to a file that you choose in the Windows save dialog.</p>
-        <p>You can change appearance and startup preferences in Settings. You can enable MCP for the current launch and disable it later. <strong>Kill Switch</strong> stops one sandbox with a single click, without a second prompt or deleting its storage. You can remove Direct settings and logs manually while PodWin is closed.</p>
+        <p>You can change appearance and startup preferences in Settings. In <strong>Pull image</strong>, choose <strong>Take back</strong> under <strong>From</strong> to withdraw a registry permission; PodWin then asks again before it contacts that registry. You can enable MCP for the current launch and disable it later. <strong>Kill Switch</strong> stops one sandbox with a single click, without a second prompt or deleting its storage. You can remove Direct settings and logs manually while PodWin is closed.</p>
         <p>Store settings and logs remain in package <code>LocalFolder</code> until Windows removes them through reset or uninstall. The external owned-session directory requires manual removal after the exact WSLc registration is absent. You can remove a stopped Agent Sandbox's retained data in the app with <strong>Remove retained data</strong>, or manually. PodWin provides the exact steps on this website and in the app's User Guide.</p>
         <p>If you email support at <a href="mailto:support@podwin.app">support@podwin.app</a>, the information you choose to send leaves your device. Registries and container workloads can have their own privacy policies.</p>
       </section>
