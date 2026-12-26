@@ -250,7 +250,7 @@ test("the privacy policy page covers the distribution facts and is linked locall
   const privacy = await readFile(path.join(root, "privacy", "index.html"), "utf8");
   const home = await readFile(path.join(root, "index.html"), "utf8");
   const docs = await readFile(path.join(root, "docs", "index.html"), "utf8");
-  assert.match(privacy, /Last updated: December 24, 2026/);
+  assert.match(privacy, /Last updated: December 25, 2026/);
   assert.match(privacy, /PodWin is published on the Microsoft Store under the MightyB handle by Brian Swiger \(mightybs\.com\)/);
   assert.match(privacy, /support@podwin\.app/);
   assert.match(privacy, /usage analytics, advertising, behavioral tracking, or remote crash reporting/);
@@ -272,6 +272,11 @@ test("the privacy policy page covers the distribution facts and is linked locall
   assert.match(privacy, /image reference to the chosen public registry only after consent/);
   assert.match(privacy, /private registry credentials/);
   assert.match(privacy, /ExcludeProfileDirs/);
+  assert.match(privacy, /run-presets\.json/);
+  assert.match(privacy, /leaves out values marked as hidden unless you choose to save them/);
+  assert.match(privacy, /%USERPROFILE%\\\.podwin\\PodWin\.RunFiles\.Store/);
+  assert.match(privacy, /only the TCP ports that you choose, each bound to <code>127\.0\.0\.1<\/code> only/);
+  assert.doesNotMatch(privacy, /at most one TCP port|On supported x64 PCs/);
   assert.match(privacy, /href="\.\.\/docs\/#remove-retained-data"/);
   assert.match(home, /href="privacy\/">Privacy/);
   assert.match(home, /href="privacy\/#support"/);
