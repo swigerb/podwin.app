@@ -8,7 +8,10 @@ import { runInNewContext } from "node:vm";
 const root = fileURLToPath(new URL("../../site/", import.meta.url));
 const origin = "https://podwin.app";
 const storeUrl = "https://apps.microsoft.com/detail/9P48Q1CXZ8KH";
-const storeBadgeUrl = "https://get.microsoft.com/images/en-us%20dark.svg";
+const locales = { en: "en_US", es: "es_ES", de: "de_DE", fr: "fr_FR", ja: "ja_JP" };
+const landingUrls = Object.fromEntries(Object.keys(locales).map((lang) =>
+  [lang, lang === "en" ? `${origin}/` : `${origin}/${lang}/`]));
+const storeBadgeUrl = (lang) => `https://get.microsoft.com/images/${lang === "en" ? "en-us" : lang}%20dark.svg`;
 const storeProtocolUrl = "ms-windows-store://pdp/?productid=9P48Q1CXZ8KH";
 const contactLinks = ["support", "info", "security", "privacy"].map((name) => `mailto:${name}@podwin.app`);
 const allowedEmailLinks = [...contactLinks, "mailto:brian@mightybs.com"];
@@ -50,9 +53,10 @@ test("the public repository remains website-only", async () => {
 
 for (const page of pages) {
   const name = path.relative(root, page.file);
+  const lang = Object.keys(landingUrls).find((key) => landingUrls[key] === page.url.href) ?? "en";
   test(`${name}: semantic landmarks, metadata, image descriptions, and unique IDs`, () => {
     assert.match(page.source, /<!doctype html>/i);
-    assert.match(page.source, /<html lang="en"/);
+    assert.ok(page.source.includes(`<html lang="${lang}"`));
     assert.match(page.source, /<meta name="viewport"/);
     assert.equal((page.source.match(/<h1(?:\s|>)/g) ?? []).length, 1);
     assert.equal((page.source.match(/<main(?:\s|>)/g) ?? []).length, 1);
@@ -62,7 +66,7 @@ for (const page of pages) {
     for (const image of page.source.matchAll(/<img\b[^>]*>/g)) {
       assert.match(image[0], /\balt="[^"]*"/);
       assert.match(image[0], /\bwidth="\d+"/);
-      if (!image[0].includes(`src="${storeBadgeUrl}"`)) {
+      if (!image[0].includes(`src="${storeBadgeUrl(lang)}"`)) {
         assert.match(image[0], /\bheight="\d+"/);
       }
     }
@@ -101,8 +105,8 @@ for (const page of pages) {
   test(`${name}: no third-party embeds, tracking, or premature distribution claims`, () => {
     const remoteImages = [...page.source.matchAll(/<img\b[^>]*src="([^"]+)"[^>]*>/gi)].filter((match) => match[1].startsWith("https:"));
     for (const image of remoteImages) {
-      assert.equal(image[1], storeBadgeUrl, `${name}: unexpected remote image`);
-      assert.match(image[0], /alt="Get it from Microsoft"/);
+      assert.equal(image[1], storeBadgeUrl(lang), `${name}: unexpected remote image`);
+      assert.match(image[0], lang === "en" ? /alt="Get it from Microsoft"/ : /alt="[^"]*Microsoft Store[^"]*"/);
     }
     assert.doesNotMatch(page.source, /<script\b[^>]*src="https?:/i);
     assert.doesNotMatch(page.source, /<iframe\b|<a\b[^>]*\sdownload(?:=|\s|>)/i);
@@ -119,13 +123,80 @@ for (const page of pages) {
   });
 }
 
+test("landing pages link to every language in markup and navigation without JavaScript", () => {
+  for (const [lang, href] of Object.entries(landingUrls)) {
+    const page = pages.find(({ url }) => url.href === href);
+    assert.ok(page, `Missing ${href}`);
+    const alternates = [...page.source.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+    assert.equal(alternates.length, Object.keys(locales).length + 1);
+    assert.deepEqual(Object.fromEntries(alternates.map(([, key, url]) => [key, url])),
+      { ...landingUrls, "x-default": landingUrls.en });
+    const nav = page.source.match(/<nav class="container languages"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav, href);
+    const links = [...nav.matchAll(/<a lang="([^"]+)" href="([^"]+)"([^>]*)>[^<]+<\/a>/g)];
+    assert.deepEqual(Object.fromEntries(links.map(([, key, link]) => [key, new URL(link, href).href])), landingUrls);
+    assert.deepEqual(links.filter((link) => link[3].includes('aria-current="page"')).map((link) => link[1]), [lang]);
+    const body = page.source.split("<body>")[1];
+    for (const fact of ["Windows 11 24H2", "26100", "x64", "Arm64", "Microsoft WSLc", "Apache License 2.0",
+      "MightyB.PodWin", "winget install --id 9P48Q1CXZ8KH --source msstore", storeProtocolUrl]) {
+      assert.ok(body.includes(fact), `${href}: missing ${fact}`);
+    }
+    assert.equal(body.split(`href="${storeUrl}"`).length - 1, 3);
+    assert.equal(body.split(`src="${storeBadgeUrl(lang)}"`).length - 1, 2);
+    if (lang !== "en") {
+      assert.match(body, /class="theme-toggle"[^>]+data-light="[^"]+" data-dark="[^"]+"/);
+      assert.match(body, /data-copy="winget-command"[^>]+data-success="[^"]+" data-failure="[^"]+"/);
+    }
+  }
+});
+
+test("localized social cards and SoftwareApplication data describe the same app and Store listing", async () => {
+  const banner = await readFile(path.join(root, "assets", "podwin-banner.png"));
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const [lang, href] of Object.entries(landingUrls)) {
+    const { source } = pages.find(({ url }) => url.href === href);
+    const meta = Object.fromEntries([...source.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)"/g)]
+      .map(([, key, value]) => [key, value]));
+    assert.equal(meta["og:locale"], locales[lang]);
+    assert.equal(meta["og:url"], href);
+    assert.equal(meta["og:site_name"], "PodWin");
+    assert.equal(meta["og:title"], source.match(/<title>([^<]+)<\/title>/)[1]);
+    assert.equal(meta["og:image:width"], String(banner.readUInt32BE(16)));
+    assert.equal(meta["og:image:height"], String(banner.readUInt32BE(20)));
+    assert.equal(meta["twitter:card"], "summary_large_image");
+    for (const field of ["title", "description", "image", "image:alt"]) {
+      assert.ok(meta[`og:${field}`], `${href}: missing og:${field}`);
+      assert.equal(meta[`twitter:${field}`], meta[`og:${field}`]);
+    }
+    titles.add(meta["og:title"]);
+    descriptions.add(meta["og:description"]);
+    const app = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(app["@context"], "https://schema.org");
+    assert.equal(app["@type"], "SoftwareApplication");
+    assert.equal(app.name, "PodWin");
+    assert.equal(app.url, href);
+    assert.equal(app.description, meta["og:description"]);
+    assert.equal(app.image, meta["og:image"]);
+    assert.match(app.operatingSystem, /Windows 11 24H2/);
+    assert.equal(app.softwareRequirements, "Microsoft WSLc");
+    assert.equal(app.identifier, "MightyB.PodWin");
+    assert.equal(app.publisher.name, "MightyB");
+    assert.equal(app.sameAs, "https://github.com/swigerb/podwin");
+    assert.equal(app.downloadUrl, storeUrl);
+    assert.deepEqual(app.offers, { "@type": "Offer", price: 0, priceCurrency: "USD", url: storeUrl });
+  }
+  assert.equal(titles.size, Object.keys(locales).length);
+  assert.equal(descriptions.size, Object.keys(locales).length);
+});
+
 test("manifest icons and sitemap use the intended domain and real assets", async () => {
   const manifest = JSON.parse(await readFile(path.join(root, "site.webmanifest"), "utf8"));
   assert.equal(manifest.display, "browser");
   for (const icon of manifest.icons) assert.ok((await stat(path.join(root, icon.src))).isFile());
   const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations.sort(), [`${origin}/`, `${origin}/docs/`, `${origin}/privacy/`]);
+  assert.deepEqual(locations.sort(), [...Object.values(landingUrls), `${origin}/docs/`, `${origin}/privacy/`].sort());
   assert.match(await readFile(path.join(root, "robots.txt"), "utf8"), /Sitemap: https:\/\/podwin\.app\/sitemap\.xml/);
 });
 
@@ -236,10 +307,6 @@ test("Docs retains the version-free link when GitHub limits requests or returns 
 
 test("the Store call to action, WinGet command, and publisher attribution are complete", async () => {
   const home = await readFile(path.join(root, "index.html"), "utf8");
-  assert.equal((home.match(new RegExp(`href="${storeUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`, "g")) ?? []).length, 3);
-  assert.equal((home.match(new RegExp(`src="${storeBadgeUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`, "g")) ?? []).length, 2);
-  assert.match(home, new RegExp(`href="${storeProtocolUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
-  assert.match(home, /winget install --id 9P48Q1CXZ8KH --source msstore/);
   assert.match(home, /data-copy="winget-command"/);
   assert.match(home, /Store package identity: <code>MightyB\.PodWin<\/code>/);
   assert.match(home, /Published on the Microsoft Store under MightyB by Brian Swiger \(mightybs\.com\)/);
@@ -414,4 +481,12 @@ test("the WinGet control copies the displayed command or explains how to copy it
   await button.handlers.click();
   assert.deepEqual(errors, [denied]);
   assert.match(status.textContent, /Select and copy the command manually/);
+
+  button.dataset.failure = "Copie bloquée.";
+  button.dataset.success = "Commande copiée.";
+  await button.handlers.click();
+  assert.equal(status.textContent, button.dataset.failure);
+  clipboard.writeText = async (value) => { copied = value; };
+  await button.handlers.click();
+  assert.equal(status.textContent, button.dataset.success);
 });

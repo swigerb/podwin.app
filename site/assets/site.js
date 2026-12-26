@@ -14,7 +14,7 @@
   if (themeButton) {
     const updateLabel = () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      themeButton.setAttribute("aria-label", `Switch to ${next} theme`);
+      themeButton.setAttribute("aria-label", themeButton.dataset[next] ?? `Switch to ${next} theme`);
     };
     updateLabel();
     themeButton.hidden = false;
@@ -37,10 +37,10 @@
         const status = document.getElementById(copyButton.dataset.copyStatus ?? "copy-status");
         try {
           await navigator.clipboard.writeText(document.getElementById(copyButton.dataset.copy).textContent);
-          status.textContent = "Copied to clipboard.";
+          status.textContent = copyButton.dataset.success ?? "Copied to clipboard.";
         } catch (error) {
           console.error("Could not copy the displayed command.", error);
-          status.textContent = "Copy was blocked by the browser. Select and copy the command manually.";
+          status.textContent = copyButton.dataset.failure ?? "Copy was blocked by the browser. Select and copy the command manually.";
         }
       });
     }

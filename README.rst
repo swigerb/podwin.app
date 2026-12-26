@@ -18,6 +18,9 @@ No package installation or build step is required. From the repository root::
     python -m http.server 4173 --bind 127.0.0.1 --directory site
 
 Open http://127.0.0.1:4173/ and http://127.0.0.1:4173/docs/.
+The English landing page at ``/`` is the default. Use the language links
+to preview Spanish (``/es/``), German (``/de/``), French (``/fr/``), and
+Japanese (``/ja/``). Docs and Privacy are in English.
 Use ?scoutTheme=dark or ?scoutTheme=light to select a theme explicitly;
 otherwise the site follows the system preference.
 
@@ -67,6 +70,11 @@ The home page shows the running app's first-run setup checklist. See the
 `capture source and replacement guidance <tools/website/DEPLOYMENT.rst>`_.
 The PodWin owner supplies the artwork. No third-party app assets or fonts
 are redistributed. No separate brand-asset license is granted.
+
+Keep all five static landing pages in sync when changing features, requirements,
+Store links, or sharing metadata. Each page has its own canonical URL, reciprocal
+``hreflang`` links, localized social cards, and SoftwareApplication JSON-LD.
+Include new languages in the navigation, alternate links, sitemap, and tests.
 
 The site has no analytics, advertising, tracking cookies, or third-party
 embedded scripts. GitHub Pages handles hosting under GitHub's privacy terms.
