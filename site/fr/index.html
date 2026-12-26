@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/theme.js"></script>
+  <title>PodWin | Conteneurs WSLc sous Windows 11</title>
+  <meta name="description" content="PodWin est une application gratuite et open source pour gérer vos conteneurs WSLc sous Windows 11 sur x64 et Arm64. Découvrez les prérequis et les options d’installation.">
+  <meta name="theme-color" content="#101c30">
+  <link rel="canonical" href="https://podwin.app/fr/">
+  <link rel="alternate" hreflang="en" href="https://podwin.app/">
+  <link rel="alternate" hreflang="es" href="https://podwin.app/es/">
+  <link rel="alternate" hreflang="de" href="https://podwin.app/de/">
+  <link rel="alternate" hreflang="fr" href="https://podwin.app/fr/">
+  <link rel="alternate" hreflang="ja" href="https://podwin.app/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://podwin.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PodWin">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="PodWin | Conteneurs WSLc sous Windows 11">
+  <meta property="og:description" content="Exécutez des images locales, gérez vos conteneurs WSLc et activez des bacs à sable pour vos agents sous Windows 11 sur x64 ou Arm64.">
+  <meta property="og:url" content="https://podwin.app/fr/">
+  <meta property="og:image" content="https://podwin.app/assets/podwin-banner.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Le nom PodWin et son logo en forme de capsule bleue et turquoise.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PodWin | Conteneurs WSLc sous Windows 11">
+  <meta name="twitter:description" content="Exécutez des images locales, gérez vos conteneurs WSLc et activez des bacs à sable pour vos agents sous Windows 11 sur x64 ou Arm64.">
+  <meta name="twitter:image" content="https://podwin.app/assets/podwin-banner.png">
+  <meta name="twitter:image:alt" content="Le nom PodWin et son logo en forme de capsule bleue et turquoise.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://podwin.app/#software",
+    "name": "PodWin",
+    "description": "Exécutez des images locales, gérez vos conteneurs WSLc et activez des bacs à sable pour vos agents sous Windows 11 sur x64 ou Arm64.",
+    "url": "https://podwin.app/fr/",
+    "image": "https://podwin.app/assets/podwin-banner.png",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows 11 24H2 ou version ultérieure",
+    "processorRequirements": "x64 ou Arm64",
+    "softwareRequirements": "Microsoft WSLc",
+    "publisher": { "@type": "Organization", "name": "MightyB" },
+    "identifier": "MightyB.PodWin",
+    "downloadUrl": "https://apps.microsoft.com/detail/9P48Q1CXZ8KH",
+    "sameAs": "https://github.com/swigerb/podwin",
+    "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD", "url": "https://apps.microsoft.com/detail/9P48Q1CXZ8KH" }
+  }
+  </script>
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Accueil de PodWin">
+        <img class="brand-dark" src="../assets/podwin-horizontal-dark.png" alt="PodWin" width="1600" height="480">
+        <img class="brand-light" src="../assets/podwin-horizontal-light.png" alt="PodWin" width="1600" height="480">
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#preview">L’application</a>
+        <a href="../docs/" hreflang="en">Guide (EN)</a>
+        <a href="#roadmap">Évolutions</a>
+        <a href="../privacy/" hreflang="en">Confidentialité (EN)</a>
+        <a class="nav-github" href="https://github.com/swigerb/PodWin" title="Code source de PodWin sur GitHub">GitHub <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      <button class="theme-toggle" type="button" data-light="Passer au thème clair" data-dark="Passer au thème sombre" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="container languages" aria-label="Langue">
+    <a lang="en" href="../">English</a>
+    <a lang="es" href="../es/">Español</a>
+    <a lang="de" href="../de/">Deutsch</a>
+    <a lang="fr" href="./" aria-current="page">Français</a>
+    <a lang="ja" href="../ja/">日本語</a>
+  </nav>
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> CONÇU POUR WINDOWS. AVEC WSLc.</p>
+        <h1 id="hero-title">Vos conteneurs<br><span class="gradient-text">sous Windows.</span></h1>
+        <p class="hero-description">Exécutez des images locales et gérez vos conteneurs WSLc avec PodWin, une application native pour Windows 11.</p>
+        <div class="button-row">
+          <a class="store-badge" href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH"><img src="https://get.microsoft.com/images/fr%20dark.svg" width="200" alt="Obtenir sur le Microsoft Store"></a>
+          <a class="button button-secondary" href="../docs/" hreflang="en">Lire le guide en anglais</a>
+        </div>
+        <p class="hero-note"><span class="small-tag">PRÉREQUIS</span> Windows 11 24H2 ou version ultérieure sur x64 ou Arm64, avec Microsoft WSLc.</p>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <span class="art-label art-label-top"><span class="status-dot" aria-hidden="true"></span> APPLICATION WINDOWS NATIVE</span>
+        <img class="hero-icon" src="../assets/podwin-icon-512.png" alt="La capsule bleue et turquoise de PodWin avec quatre conteneurs." width="512" height="512" fetchpriority="high">
+        <div class="art-caption"><span class="caption-line" aria-hidden="true"></span> Vos outils sur le bureau Windows.</div>
+      </div>
+    </section>
+
+    <div class="platform-strip">
+      <div class="container platform-inner">
+        <span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3l8-1v7H1zm10-1l8-1v8h-8zM1 11h8v7l-8-1zm10 0h8v8l-8-1z"/></svg> Windows 11 24H2+</span>
+        <span>WinUI 3 <span class="strip-plus">+</span> Fluent Design</span>
+        <span>Microsoft WSLc <span class="strip-plus">+</span> x64 / Arm64</span>
+        <span>Gratuit et open source</span>
+      </div>
+    </div>
+
+    <section class="section container" id="preview" aria-labelledby="preview-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">PREMIERS PAS</p><h2 id="preview-title">Une application Windows.<br>Pas un onglet de plus.</h2></div>
+        <p>Au démarrage, PodWin vérifie WSLc et le stockage des sessions, puis vous guide pour créer votre première session.</p>
+      </div>
+      <figure class="preview-frame app-screenshot">
+        <img src="../assets/podwin-setup.png" alt="Configuration de PodWin : WSL, WSLc et le stockage sont prêts. L’étape suivante consiste à créer une session." width="1368" height="402" loading="lazy">
+        <figcaption><span class="status-dot" aria-hidden="true"></span> Vérifications au premier démarrage de PodWin (en anglais). <a href="../assets/podwin-setup.png">Afficher en taille réelle</a></figcaption>
+      </figure>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01 / INTÉGRATION</span><h3>Retrouvez vos repères.</h3><p>PodWin utilise les contrôles WinUI 3 et Mica. Choisissez le thème clair, le thème sombre ou celui de Windows. L’application fonctionne en mode natif sur x64 et Arm64, sans interface web intégrée.</p></article>
+        <article class="feature-card"><span class="feature-number">02 / CONTRÔLE</span><h3>Choisissez votre session.</h3><p>Recherchez les sessions WSLc existantes avant de vous connecter. PodWin demande confirmation, car consulter l’inventaire peut démarrer la machine virtuelle d’une session inactive.</p></article>
+        <article class="feature-card"><span class="feature-number">03 / GESTION</span><h3>Consultez vos ressources.</h3><p>Parcourez les conteneurs, les images, les volumes et les réseaux. Exécutez une image locale, démarrez ou arrêtez des conteneurs et suivez les journaux. En cas d’erreur, PodWin affiche un message plutôt qu’une liste vide.</p></article>
+      </div>
+    </section>
+
+    <section class="principles-section">
+      <div class="container principles-inner">
+        <div><p class="eyebrow">SUR VOTRE PC</p><h2>Vous travaillez en local et gardez la main.</h2></div>
+        <div class="principles-list">
+          <div><span aria-hidden="true">+</span><p><strong>Pas de changement imprévu.</strong> La recherche ne crée aucune session. Vous décidez quand PodWin crée sa propre session, télécharge ou exécute une image, ou supprime une ressource.</p></div>
+          <div><span aria-hidden="true">+</span><p><strong>Aucune télémétrie de l’application.</strong> Les journaux des conteneurs restent en mémoire, sauf si vous les copiez ou les enregistrez. PodWin masque les informations sensibles et conserve ses données de diagnostic sur votre appareil.</p></div>
+          <div><span aria-hidden="true">+</span><p><strong>Un usage précis.</strong> PodWin est conçu pour les sessions Microsoft WSLc et les bacs à sable locaux des agents de programmation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">ÉVOLUTIONS</p><h2 id="roadmap-title">Fonctionnalités disponibles et projets à venir</h2></div>
+        <p>Consultez les <a href="../docs/#whats-new" hreflang="en">nouveautés de PodWin en anglais</a>.</p>
+      </div>
+      <div class="roadmap-grid">
+        <article class="roadmap-card roadmap-current">
+          <span class="stage-label"><span class="status-dot" aria-hidden="true"></span> DÈS MAINTENANT</span>
+          <h3>Gérez vos conteneurs.</h3>
+          <ul><li>Connectez-vous à une session existante ou créez-en une pour PodWin</li><li>Exécutez des images locales et démarrez, arrêtez, redémarrez ou supprimez des conteneurs</li><li>Téléchargez ou supprimez des images et nettoyez les images inutilisées</li><li>Supprimez les volumes inutilisés et les réseaux inutilisés non réservés</li><li>Suivez les journaux, la consommation de ressources et les événements</li><li>Activez les bacs à sable locaux pour les agents</li></ul>
+        </article>
+        <article class="roadmap-card">
+          <span class="stage-label">PRÉVU / BACS À SABLE</span>
+          <h3>Plus d’options pour les agents</h3>
+          <ul><li>Autoriser les connexions à certaines destinations réseau</li><li>Mesurer la consommation de jetons</li><li>Récupérer de l’espace sur les disques virtuels des bacs à sable</li></ul>
+        </article>
+        <article class="roadmap-card">
+          <span class="stage-label">PRÉVU / QUALITÉ</span>
+          <h3>Vérifications avant publication</h3>
+          <ul><li>Faire relire les traductions par des personnes de langue maternelle allemande, espagnole, française ou japonaise</li><li>Terminer les tests d’accessibilité, notamment pour la commande Exécuter avec le Narrateur</li><li>Vérifier les commandes Exécuter, Démarrer et Redémarrer sur du matériel Arm64</li></ul>
+        </article>
+      </div>
+      <p class="section-note">Certaines fonctionnalités dépendent de la version de Windows et de l’environnement d’exécution WSLc installé. <a href="../docs/#boundaries" hreflang="en">Consulter les limites en anglais <span aria-hidden="true">&#8594;</span></a></p>
+    </section>
+
+    <section class="section container faq-section" aria-labelledby="faq-title">
+      <div><p class="eyebrow">QUESTIONS FRÉQUENTES</p><h2 id="faq-title">De quoi ai-je besoin pour utiliser PodWin ?</h2></div>
+      <div class="faq-list">
+        <details><summary>Quels PC Windows sont compatibles ?</summary><p>L’édition du Microsoft Store nécessite Windows 11 24H2 (build 26100) ou une version ultérieure sur x64 ou Arm64. Installez ou mettez à jour séparément le sous-système Windows pour Linux (WSL) pour obtenir le client WSLc de Microsoft. Consultez les <a href="../docs/#requirements" hreflang="en">prérequis en anglais</a>.</p></details>
+        <details><summary>Faut-il une version précise de WSLc ?</summary><p>Utilisez l’environnement d’exécution actuel de Microsoft WSLc. PodWin accepte automatiquement les versions plus récentes. Si votre version est plus récente que celle testée, le message qui le signale ne vous bloque pas. Si un composant manque ou est trop ancien, PodWin vous indique quoi vérifier.</p></details>
+        <details><summary>Où trouver PodWin ?</summary><p>Sur le <a href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH">Microsoft Store</a>. Chaque version y paraît après certification par Microsoft. Vous pouvez aussi <a href="#download">installer le package du Store avec WinGet</a>.</p></details>
+        <details><summary>PodWin est-il gratuit et open source ?</summary><p>Oui. PodWin est gratuit et distribué sous licence Apache License 2.0. Le <a href="https://github.com/swigerb/PodWin">code source, les versions et le suivi des problèmes</a> sont publics sur GitHub.</p></details>
+      </div>
+    </section>
+
+    <section class="container closing-section download-section" id="download" aria-labelledby="closing-title">
+      <img src="../assets/podwin-icon-512.png" alt="" width="88" height="88" loading="lazy">
+      <p class="eyebrow">TÉLÉCHARGER PODWIN</p>
+      <h2 id="closing-title">Installez PodWin depuis le Microsoft Store.</h2>
+      <p>Disponible pour Windows 11 24H2 et les versions ultérieures. Chaque version paraît sur le Store après certification par Microsoft.</p>
+      <div class="download-actions">
+        <a class="store-badge" href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH"><img src="https://get.microsoft.com/images/fr%20dark.svg" width="200" alt="Obtenir sur le Microsoft Store"></a>
+        <a class="button button-secondary" href="ms-windows-store://pdp/?productid=9P48Q1CXZ8KH">Ouvrir le Microsoft Store sous Windows</a>
+      </div>
+      <div class="code-block download-command">
+        <div class="code-heading"><span>WINGET / MICROSOFT STORE</span><button class="copy-button" type="button" data-copy="winget-command" data-success="Commande copiée dans le presse-papiers." data-failure="Le navigateur a bloqué la copie. Sélectionnez et copiez la commande manuellement." hidden>Copier la commande</button></div>
+        <pre><code id="winget-command">winget install --id 9P48Q1CXZ8KH --source msstore</code></pre>
+      </div>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      <p class="fine-print">Identité du package du Store : <code>MightyB.PodWin</code>. Consultez les <a href="../docs/#requirements" hreflang="en">prérequis (EN)</a> avant l’installation. <a href="../privacy/#support" hreflang="en">Assistance (EN)</a> ou <a href="../docs/#contact" hreflang="en">contact (EN)</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner"><a class="footer-wordmark" href="./">Pod<span>Win</span></a><div class="footer-copy"><p>Application Windows indépendante, sans affiliation à Microsoft ni approbation de sa part.</p><p class="footer-attribution">Brian Swiger (mightybs.com) publie PodWin sur le Microsoft Store sous le nom MightyB.</p></div><nav aria-label="Navigation du pied de page"><a href="../docs/" hreflang="en">Guide (EN)</a><a href="../privacy/" hreflang="en">Confidentialité (EN)</a><a href="https://github.com/swigerb/podwin.app">Code du site</a></nav></div>
+  </footer>
+</body>
+</html>

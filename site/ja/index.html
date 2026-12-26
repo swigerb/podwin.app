@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/theme.js"></script>
+  <title>PodWin | Windows 11 で WSLc コンテナーを管理</title>
+  <meta name="description" content="PodWin は、Windows 11 で WSLc コンテナーを管理できる無料のオープンソースアプリです。x64 と Arm64 に対応しています。主な機能、動作要件、インストール方法をご紹介します。">
+  <meta name="theme-color" content="#101c30">
+  <link rel="canonical" href="https://podwin.app/ja/">
+  <link rel="alternate" hreflang="en" href="https://podwin.app/">
+  <link rel="alternate" hreflang="es" href="https://podwin.app/es/">
+  <link rel="alternate" hreflang="de" href="https://podwin.app/de/">
+  <link rel="alternate" hreflang="fr" href="https://podwin.app/fr/">
+  <link rel="alternate" hreflang="ja" href="https://podwin.app/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://podwin.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PodWin">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="PodWin | Windows 11 で WSLc コンテナーを管理">
+  <meta property="og:description" content="Windows 11（x64、Arm64）でローカルイメージを実行し、WSLc コンテナーを管理できます。必要に応じてエージェント用のサンドボックスも有効にできます。">
+  <meta property="og:url" content="https://podwin.app/ja/">
+  <meta property="og:image" content="https://podwin.app/assets/podwin-banner.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="青と青緑のカプセルをかたどったロゴと PodWin の文字。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PodWin | Windows 11 で WSLc コンテナーを管理">
+  <meta name="twitter:description" content="Windows 11（x64、Arm64）でローカルイメージを実行し、WSLc コンテナーを管理できます。必要に応じてエージェント用のサンドボックスも有効にできます。">
+  <meta name="twitter:image" content="https://podwin.app/assets/podwin-banner.png">
+  <meta name="twitter:image:alt" content="青と青緑のカプセルをかたどったロゴと PodWin の文字。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://podwin.app/#software",
+    "name": "PodWin",
+    "description": "Windows 11（x64、Arm64）でローカルイメージを実行し、WSLc コンテナーを管理できます。必要に応じてエージェント用のサンドボックスも有効にできます。",
+    "url": "https://podwin.app/ja/",
+    "image": "https://podwin.app/assets/podwin-banner.png",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows 11 24H2 以降",
+    "processorRequirements": "x64 または Arm64",
+    "softwareRequirements": "Microsoft WSLc",
+    "publisher": { "@type": "Organization", "name": "MightyB" },
+    "identifier": "MightyB.PodWin",
+    "downloadUrl": "https://apps.microsoft.com/detail/9P48Q1CXZ8KH",
+    "sameAs": "https://github.com/swigerb/podwin",
+    "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD", "url": "https://apps.microsoft.com/detail/9P48Q1CXZ8KH" }
+  }
+  </script>
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="PodWin ホーム">
+        <img class="brand-dark" src="../assets/podwin-horizontal-dark.png" alt="PodWin" width="1600" height="480">
+        <img class="brand-light" src="../assets/podwin-horizontal-light.png" alt="PodWin" width="1600" height="480">
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#preview">アプリ紹介</a>
+        <a href="../docs/" hreflang="en">ガイド（英語）</a>
+        <a href="#roadmap">開発予定</a>
+        <a href="../privacy/" hreflang="en">プライバシー（英語）</a>
+        <a class="nav-github" href="https://github.com/swigerb/PodWin" title="GitHub で PodWin のソースコードを見る">GitHub <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      <button class="theme-toggle" type="button" data-light="ライトテーマに切り替える" data-dark="ダークテーマに切り替える" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="container languages" aria-label="言語">
+    <a lang="en" href="../">English</a>
+    <a lang="es" href="../es/">Español</a>
+    <a lang="de" href="../de/">Deutsch</a>
+    <a lang="fr" href="../fr/">Français</a>
+    <a lang="ja" href="./" aria-current="page">日本語</a>
+  </nav>
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Windows のための WSLc アプリ</p>
+        <h1 id="hero-title">コンテナーを<br><span class="gradient-text">Windows で管理</span></h1>
+        <p class="hero-description">PodWin は Windows 11 のネイティブアプリです。ローカルイメージの実行や WSLc コンテナーの管理ができます。</p>
+        <div class="button-row">
+          <a class="store-badge" href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH"><img src="https://get.microsoft.com/images/ja%20dark.svg" width="200" alt="Microsoft Store から入手"></a>
+          <a class="button button-secondary" href="../docs/" hreflang="en">ガイドを読む（英語）</a>
+        </div>
+        <p class="hero-note"><span class="small-tag">動作要件</span> Windows 11 24H2 以降（x64 または Arm64）と Microsoft WSLc が必要です。</p>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <span class="art-label art-label-top"><span class="status-dot" aria-hidden="true"></span> Windows ネイティブ</span>
+        <img class="hero-icon" src="../assets/podwin-icon-512.png" alt="4 つのコンテナーが入った青と青緑のカプセル型の PodWin アイコン。" width="512" height="512" fetchpriority="high">
+        <div class="art-caption"><span class="caption-line" aria-hidden="true"></span> いつもの Windows デスクトップで。</div>
+      </div>
+    </section>
+
+    <div class="platform-strip">
+      <div class="container platform-inner">
+        <span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3l8-1v7H1zm10-1l8-1v8h-8zM1 11h8v7l-8-1zm10 0h8v8l-8-1z"/></svg> Windows 11 24H2+</span>
+        <span>WinUI 3 <span class="strip-plus">+</span> Fluent デザイン</span>
+        <span>Microsoft WSLc <span class="strip-plus">+</span> x64 / Arm64</span>
+        <span>無料・オープンソース</span>
+      </div>
+    </div>
+
+    <section class="section container" id="preview" aria-labelledby="preview-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">はじめに</p><h2 id="preview-title">ブラウザーを開かずに<br>Windows アプリで操作</h2></div>
+        <p>起動時に PodWin が WSLc とセッション用ストレージの状態を確認し、最初のセッションを作成する手順を案内します。</p>
+      </div>
+      <figure class="preview-frame app-screenshot">
+        <img src="../assets/podwin-setup.png" alt="PodWin の初期設定画面。WSL、WSLc、セッション用ストレージの準備が整い、次にセッションを作成します。" width="1368" height="402" loading="lazy">
+        <figcaption><span class="status-dot" aria-hidden="true"></span> PodWin の初回起動時のチェックリスト（英語）。<a href="../assets/podwin-setup.png">原寸で表示</a></figcaption>
+      </figure>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01 / ネイティブ</span><h3>使い慣れた操作感</h3><p>WinUI 3 のコントロールと Mica を採用。ライトテーマとダークテーマを選べるほか、Windows の設定にも合わせられます。Web 画面を埋め込まず、x64 と Arm64 でネイティブに動作します。</p></article>
+        <article class="feature-card"><span class="feature-number">02 / 接続の確認</span><h3>接続するセッションを選択</h3><p>接続前に既存の WSLc セッションを検索できます。リソース一覧の取得時に休止中のセッションの仮想マシンが起動することがあるため、PodWin は接続前に確認を求めます。</p></article>
+        <article class="feature-card"><span class="feature-number">03 / 管理</span><h3>リソースを確認して操作</h3><p>コンテナー、イメージ、ボリューム、ネットワークを一覧表示できます。ローカルイメージの実行、コンテナーの起動と停止、ログの追跡も可能です。エラーが発生した場合は、空の一覧ではなくエラーを表示します。</p></article>
+      </div>
+    </section>
+
+    <section class="principles-section">
+      <div class="container principles-inner">
+        <div><p class="eyebrow">ローカルでの利用を重視</p><h2>変更するタイミングは自分で決められます</h2></div>
+        <div class="principles-list">
+          <div><span aria-hidden="true">+</span><p><strong>意図しない変更を防止。</strong>検索だけではセッションは作成されません。PodWin 専用セッションの作成、イメージの取得や実行、リソースの削除はユーザーの指示で行います。</p></div>
+          <div><span aria-hidden="true">+</span><p><strong>アプリのテレメトリ送信なし。</strong>コピーや保存をしない限り、コンテナーのログはメモリ内にのみ保持されます。PodWin 自身の診断データは機密情報を伏せて端末に保存します。</p></div>
+          <div><span aria-hidden="true">+</span><p><strong>用途を限定。</strong>PodWin は Microsoft WSLc のセッションと、コーディングエージェント用のローカルサンドボックスに特化しています。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">開発予定</p><h2 id="roadmap-title">現在の機能と今後の予定</h2></div>
+        <p><a href="../docs/#whats-new" hreflang="en">PodWin の新機能（英語）</a>もご覧ください。</p>
+      </div>
+      <div class="roadmap-grid">
+        <article class="roadmap-card roadmap-current">
+          <span class="stage-label"><span class="status-dot" aria-hidden="true"></span> 現在利用可能</span>
+          <h3>コンテナーの管理</h3>
+          <ul><li>既存のセッションへの接続、または PodWin 専用セッションの作成</li><li>ローカルイメージの実行とコンテナーの起動、停止、再起動、削除</li><li>イメージの取得と削除、未使用イメージの整理</li><li>未使用のボリュームと、予約されていない未使用ネットワークの削除</li><li>ログ、リソース使用状況、イベントの確認</li><li>必要に応じたエージェント用ローカルサンドボックスの有効化</li></ul>
+        </article>
+        <article class="roadmap-card">
+          <span class="stage-label">予定 / エージェント用サンドボックス</span>
+          <h3>サンドボックスの機能拡張</h3>
+          <ul><li>指定したネットワーク宛先への接続を許可</li><li>トークン使用量の計測</li><li>サンドボックスの仮想ディスクの空き容量を回復</li></ul>
+        </article>
+        <article class="roadmap-card">
+          <span class="stage-label">予定 / 品質確認</span>
+          <h3>リリース前の検証</h3>
+          <ul><li>ドイツ語、スペイン語、フランス語、日本語の翻訳を各言語の母語話者が確認</li><li>ナレーターを使った「実行」操作を含むアクセシビリティテストの完了</li><li>Arm64 実機での実行、起動、再起動の検証</li></ul>
+        </article>
+      </div>
+      <p class="section-note">一部の機能は Windows のビルドとインストール済みの WSLc ランタイムによって異なります。<a href="../docs/#boundaries" hreflang="en">対応範囲と制限事項（英語）<span aria-hidden="true">&#8594;</span></a></p>
+    </section>
+
+    <section class="section container faq-section" aria-labelledby="faq-title">
+      <div><p class="eyebrow">よくある質問</p><h2 id="faq-title">PodWin の利用に必要なものは？</h2></div>
+      <div class="faq-list">
+        <details><summary>どの Windows PC に対応していますか？</summary><p>Microsoft Store 版には Windows 11 24H2（ビルド 26100）以降を搭載した x64 または Arm64 の PC が必要です。Linux 用 Windows サブシステム（WSL）を別途インストールまたは更新して、Microsoft の WSLc クライアントを入手してください。詳しくは<a href="../docs/#requirements" hreflang="en">動作要件（英語）</a>をご覧ください。</p></details>
+        <details><summary>WSLc のバージョンに指定はありますか？</summary><p>最新の Microsoft WSLc ランタイムをお使いください。PodWin は新しいバージョンも自動的に受け入れます。テスト済みのものより新しいという通知が出ても、そのまま使えます。必要なコンポーネントがない場合や古すぎる場合は、確認事項が表示されます。</p></details>
+        <details><summary>PodWin はどこで入手できますか？</summary><p><a href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH">Microsoft Store</a> から入手できます。新しいバージョンは Microsoft の認定後に公開されます。<a href="#download">WinGet で Store パッケージをインストール</a>することもできます。</p></details>
+        <details><summary>PodWin は無料でオープンソースですか？</summary><p>はい。無料で利用でき、Apache License 2.0 の下で公開されています。GitHub で<a href="https://github.com/swigerb/PodWin">ソースコード、リリース、課題一覧</a>を確認できます。</p></details>
+      </div>
+    </section>
+
+    <section class="container closing-section download-section" id="download" aria-labelledby="closing-title">
+      <img src="../assets/podwin-icon-512.png" alt="" width="88" height="88" loading="lazy">
+      <p class="eyebrow">PodWin をダウンロード</p>
+      <h2 id="closing-title">Microsoft Store からインストール</h2>
+      <p>Windows 11 24H2 以降に対応しています。新しいバージョンは Microsoft の認定後に Store で公開されます。</p>
+      <div class="download-actions">
+        <a class="store-badge" href="https://apps.microsoft.com/detail/9P48Q1CXZ8KH"><img src="https://get.microsoft.com/images/ja%20dark.svg" width="200" alt="Microsoft Store から入手"></a>
+        <a class="button button-secondary" href="ms-windows-store://pdp/?productid=9P48Q1CXZ8KH">Windows で Microsoft Store を開く</a>
+      </div>
+      <div class="code-block download-command">
+        <div class="code-heading"><span>WINGET / MICROSOFT STORE</span><button class="copy-button" type="button" data-copy="winget-command" data-success="コマンドをクリップボードにコピーしました。" data-failure="ブラウザーがコピーをブロックしました。コマンドを選択し、手動でコピーしてください。" hidden>コマンドをコピー</button></div>
+        <pre><code id="winget-command">winget install --id 9P48Q1CXZ8KH --source msstore</code></pre>
+      </div>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      <p class="fine-print">Store パッケージ ID: <code>MightyB.PodWin</code>。インストール前に<a href="../docs/#requirements" hreflang="en">動作要件（英語）</a>をご確認ください。<a href="../privacy/#support" hreflang="en">サポート（英語）</a>・<a href="../docs/#contact" hreflang="en">お問い合わせ（英語）</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner"><a class="footer-wordmark" href="./">Pod<span>Win</span></a><div class="footer-copy"><p>独立した Windows アプリです。Microsoft との提携関係はなく、同社の推奨を受けたものではありません。</p><p class="footer-attribution">Brian Swiger（mightybs.com）が MightyB の名前で Microsoft Store に公開しています。</p></div><nav aria-label="フッターナビゲーション"><a href="../docs/" hreflang="en">ガイド（英語）</a><a href="../privacy/" hreflang="en">プライバシー（英語）</a><a href="https://github.com/swigerb/podwin.app">サイトのソースコード</a></nav></div>
+  </footer>
+</body>
+</html>
